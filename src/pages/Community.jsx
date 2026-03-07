@@ -128,7 +128,7 @@ function Comment({ comment, postId, onUpdate, depth = 0 }) {
   return (
     <div style={{display:'flex',gap:9,paddingTop: depth>0?0:8}}>
       {/* Avatar */}
-      <div style={{width:depth>0?28:32,height:depth>0?28:32,borderRadius:'50%',background:'linear-gradient(135deg,var(--primary),var(--secondary))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:depth>0?11:13,color:'#fff',flexShrink:0,marginTop:2}}>
+      <div style={{width:depth>0?28:32,height:depth>0?28:32,borderRadius:'50%',background:'linear-gradient(135deg,var(--primary),var(--secondary))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:depth>0?11:13,color:'var(--text)',flexShrink:0,marginTop:2}}>
         {comment.author?.[0]?.toUpperCase()||'?'}
       </div>
       <div style={{flex:1,minWidth:0}}>
@@ -255,7 +255,7 @@ function PostCard({ post, onUpdate, onDelete, gymId }) {
         {/* Header */}
         <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',marginBottom:12}}>
           <div style={{display:'flex',alignItems:'center',gap:11}}>
-            <div style={{width:42,height:42,borderRadius:'50%',background:'linear-gradient(135deg,var(--primary),var(--secondary))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:16,color:'#fff',flexShrink:0}}>
+            <div style={{width:42,height:42,borderRadius:'50%',background:'linear-gradient(135deg,var(--primary),var(--secondary))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:16,color:'var(--text)',flexShrink:0}}>
               {post.memberName?.[0]?.toUpperCase()||'?'}
             </div>
             <div>
@@ -328,7 +328,7 @@ function PostCard({ post, onUpdate, onDelete, gymId }) {
           <div style={{marginTop:14,paddingTop:14,borderTop:'1px solid var(--border)'}}>
             {/* Comment input */}
             <div style={{display:'flex',gap:9,marginBottom:14,alignItems:'flex-end'}}>
-              <div style={{width:32,height:32,borderRadius:'50%',background:'linear-gradient(135deg,var(--primary),var(--secondary))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:13,color:'#fff',flexShrink:0}}>
+              <div style={{width:32,height:32,borderRadius:'50%',background:'linear-gradient(135deg,var(--primary),var(--secondary))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:13,color:'var(--text)',flexShrink:0}}>
                 G
               </div>
               <div style={{flex:1,display:'flex',gap:7,alignItems:'flex-end'}}>

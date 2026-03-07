@@ -11,7 +11,7 @@ const Logo = () => (
         stroke="url(#lg)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
       <defs><linearGradient id="lg" x1="0" y1="0" x2="28" y2="0"><stop stopColor="#6366F1"/><stop offset="1" stopColor="#06B6D4"/></linearGradient></defs>
     </svg>
-    <span style={{fontWeight:800,fontSize:20,letterSpacing:.5}}>
+    <span style={{fontWeight:800,fontSize:20,letterSpacing:.5,color:'var(--text)'}}>
       PAT<span style={{background:'linear-gradient(135deg,#6366F1,#06B6D4)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>FIT</span>
     </span>
   </div>
@@ -50,7 +50,6 @@ function ParticleCanvas() {
       ctx.clearRect(0,0,W,H)
       const isLight = document.documentElement.classList.contains('light')
       const ptColor = isLight ? 'rgba(99,102,241,.3)' : 'rgba(99,102,241,.4)'
-      const lineColor = isLight ? 'rgba(99,102,241,.08)' : 'rgba(99,102,241,.1)'
       pts.forEach((p,i) => {
         p.x+=p.vx; p.y+=p.vy
         if(p.x<0||p.x>W) p.vx*=-1
@@ -125,9 +124,9 @@ const SidebarContent = ({gymProfile, onClose}) => {
       <div style={{padding:'0 20px 18px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
         <Logo/>
         {onClose && (
-          <button onClick={onClose} style={{background:'rgba(255,255,255,.05)',border:'1px solid rgba(255,255,255,.08)',color:'#94a3b8',cursor:'pointer',padding:'5px 6px',borderRadius:7,display:'flex',transition:'all .2s'}}
-            onMouseEnter={e=>{e.currentTarget.style.color='#fff';e.currentTarget.style.background='rgba(255,255,255,.09)'}}
-            onMouseLeave={e=>{e.currentTarget.style.color='#94a3b8';e.currentTarget.style.background='rgba(255,255,255,.05)'}}>
+          <button onClick={onClose} style={{background:'var(--card2)',border:'1px solid var(--border)',color:'var(--text-dim)',cursor:'pointer',padding:'5px 6px',borderRadius:7,display:'flex',transition:'all .2s'}}
+            onMouseEnter={e=>{e.currentTarget.style.color='var(--text)';e.currentTarget.style.background='rgba(99,102,241,.1)'}}
+            onMouseLeave={e=>{e.currentTarget.style.color='var(--text-dim)';e.currentTarget.style.background='var(--card2)'}}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         )}
@@ -144,13 +143,13 @@ const SidebarContent = ({gymProfile, onClose}) => {
           }}>
             <div style={{position:'absolute',top:-20,right:-20,width:60,height:60,borderRadius:'50%',background:'radial-gradient(circle,rgba(99,102,241,.15),transparent 70%)'}}/>
             {gymProfile.profilePic
-              ? <img src={gymProfile.profilePic} alt="" style={{width:34,height:34,borderRadius:9,objectFit:'cover',flexShrink:0,border:'1px solid rgba(255,255,255,.1)'}}/>
+              ? <img src={gymProfile.profilePic} alt="" style={{width:34,height:34,borderRadius:9,objectFit:'cover',flexShrink:0,border:'1px solid var(--border)'}}/>
               : <div style={{width:34,height:34,borderRadius:9,background:'linear-gradient(135deg,#6366F1,#06B6D4)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:13,color:'#fff',flexShrink:0,boxShadow:'0 4px 12px rgba(99,102,241,.3)'}}>
                   {gymProfile.gymName?.[0]?.toUpperCase()||'G'}
                 </div>
             }
             <div style={{minWidth:0,position:'relative'}}>
-              <div style={{fontWeight:700,fontSize:13,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{gymProfile.gymName}</div>
+              <div style={{fontWeight:700,fontSize:13,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',color:'var(--text)'}}>{gymProfile.gymName}</div>
               <div style={{fontSize:10,color:'#06B6D4',fontWeight:600,marginTop:1,display:'flex',alignItems:'center',gap:4}}>
                 <div style={{width:5,height:5,borderRadius:'50%',background:'#06B6D4',boxShadow:'0 0 6px rgba(6,182,212,.6)',animation:'pulse 2s ease infinite'}}/>
                 {gymProfile.city||'Live'}
@@ -164,7 +163,7 @@ const SidebarContent = ({gymProfile, onClose}) => {
 
       {/* Nav */}
       <nav style={{flex:1,padding:'0 10px',display:'flex',flexDirection:'column',gap:2}}>
-        <div style={{fontSize:9,fontWeight:700,color:'rgba(255,255,255,.2)',textTransform:'uppercase',letterSpacing:1.5,padding:'0 12px',marginBottom:6}}>Navigation</div>
+        <div style={{fontSize:9,fontWeight:700,color:'var(--text-muted)',textTransform:'uppercase',letterSpacing:1.5,padding:'0 12px',marginBottom:6,opacity:.6}}>Navigation</div>
         {navItems.map(item=>(
           <NavLink key={item.to} to={item.to} end={item.end} onClick={onClose}
             className={({isActive})=>`nav-link${isActive?' active':''}`}>
@@ -182,23 +181,23 @@ const SidebarContent = ({gymProfile, onClose}) => {
           <div style={{fontSize:11,color:'var(--text-dim)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{user?.email}</div>
         </div>
 
-        {/* Theme Toggle */}
+        {/* Theme Toggle - "Mode" with sun/moon and toggle pill */}
         <button onClick={toggle} style={{
           width:'100%',padding:'9px 12px',borderRadius:10,marginBottom:4,
-          border:`1px solid ${isDark?'rgba(255,255,255,.07)':'rgba(99,102,241,.2)'}`,
-          background:isDark?'rgba(255,255,255,.03)':'rgba(99,102,241,.06)',
-          color:isDark?'#94a3b8':'#6366F1',fontSize:12,cursor:'pointer',
+          border:'1px solid var(--border)',
+          background:'var(--card2)',
+          color:'var(--text-dim)',fontSize:12,cursor:'pointer',
           display:'flex',alignItems:'center',gap:9,transition:'all .25s',fontWeight:600,
           fontFamily:'Plus Jakarta Sans,sans-serif',justifyContent:'space-between',
         }}
-          onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(99,102,241,.35)';e.currentTarget.style.background='rgba(99,102,241,.1)'}}
-          onMouseLeave={e=>{e.currentTarget.style.borderColor=isDark?'rgba(255,255,255,.07)':'rgba(99,102,241,.2)';e.currentTarget.style.background=isDark?'rgba(255,255,255,.03)':'rgba(99,102,241,.06)'}}>
+          onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(99,102,241,.35)';e.currentTarget.style.background='rgba(99,102,241,.08)'}}
+          onMouseLeave={e=>{e.currentTarget.style.borderColor='';e.currentTarget.style.background=''}}>
           <span style={{display:'flex',alignItems:'center',gap:7}}>
             {isDark
-              ? <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-              : <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              ? <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              : <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
             }
-            {isDark ? 'Light Mode' : 'Dark Mode'}
+            Mode
           </span>
           {/* Toggle pill */}
           <div style={{width:34,height:18,borderRadius:9,background:isDark?'rgba(255,255,255,.1)':'linear-gradient(135deg,#6366F1,#06B6D4)',position:'relative',transition:'background .3s',flexShrink:0}}>
@@ -208,13 +207,13 @@ const SidebarContent = ({gymProfile, onClose}) => {
         <button onClick={()=>signOut(auth).then(()=>navigate('/login'))}
           style={{
             width:'100%',padding:'9px 12px',borderRadius:10,
-            border:'1px solid rgba(255,255,255,.06)',
-            background:'transparent',color:'#64748b',fontSize:12,cursor:'pointer',
+            border:'1px solid var(--border)',
+            background:'transparent',color:'var(--text-muted)',fontSize:12,cursor:'pointer',
             display:'flex',alignItems:'center',gap:9,transition:'all .2s',fontWeight:500,
             marginBottom:6,fontFamily:'Plus Jakarta Sans,sans-serif',
           }}
           onMouseEnter={e=>{e.currentTarget.style.color='#fb7185';e.currentTarget.style.borderColor='rgba(244,63,94,.25)';e.currentTarget.style.background='rgba(244,63,94,.06)'}}
-          onMouseLeave={e=>{e.currentTarget.style.color='#64748b';e.currentTarget.style.borderColor='rgba(255,255,255,.06)';e.currentTarget.style.background='transparent'}}>
+          onMouseLeave={e=>{e.currentTarget.style.color='var(--text-muted)';e.currentTarget.style.borderColor='var(--border)';e.currentTarget.style.background='transparent'}}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
           Logout
         </button>
@@ -243,7 +242,6 @@ export default function Layout({gymProfile}) {
         backdropFilter:'blur(28px) saturate(180%)',
         overflowY:'auto',overflowX:'hidden',
       }}>
-        {/* Sidebar glow */}
         <div style={{position:'absolute',top:0,left:0,right:0,height:200,background:'radial-gradient(ellipse at 50% -20%,rgba(99,102,241,.08),transparent 70%)',pointerEvents:'none'}}/>
         <SidebarContent gymProfile={gymProfile}/>
       </aside>

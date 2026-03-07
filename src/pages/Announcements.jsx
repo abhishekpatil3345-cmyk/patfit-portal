@@ -16,7 +16,7 @@ export default function Announcements({gymProfile}) {
   const [sent, setSent] = useState(false)
   const fileRef = useRef()
 
-  const inp = {width:'100%',padding:'11px 14px',borderRadius:10,border:'1px solid rgba(255,255,255,.1)',background:'#0f172a',color:'#fff',fontSize:14,outline:'none',transition:'border-color .2s'}
+  const inp = {width:'100%',padding:'11px 14px',borderRadius:10,border:'1px solid rgba(255,255,255,.1)',background:'var(--input-bg)',color:'var(--text)',fontSize:14,outline:'none',transition:'border-color .2s'}
   const F = e=>e.target.style.borderColor='rgba(99,102,241,.5)'
   const Bl = e=>e.target.style.borderColor='rgba(255,255,255,.1)'
 
@@ -106,7 +106,7 @@ export default function Announcements({gymProfile}) {
 
   return (
     <div style={{minHeight:'100vh',animation:'fadeIn .45s cubic-bezier(.16,1,.3,1)'}}>
-      <div style={{padding:'28px 32px 22px',borderBottom:'1px solid rgba(255,255,255,.06)',position:'relative',overflow:'hidden'}}>
+      <div style={{padding:'28px 32px 22px',borderBottom:'1px solid var(--border)',position:'relative',overflow:'hidden'}}>
         <div style={{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(196,241,53,.03),transparent)',pointerEvents:'none'}}/>
         <div style={{position:'absolute',top:-40,right:-40,width:160,height:160,borderRadius:'50%',background:'radial-gradient(circle,rgba(196,241,53,.05),transparent 70%)',pointerEvents:'none'}}/>
         <div style={{position:'relative',display:'flex',justifyContent:'space-between',alignItems:'flex-start',flexWrap:'wrap',gap:14}}>
@@ -139,7 +139,7 @@ export default function Announcements({gymProfile}) {
           <div style={{display:'flex',flexDirection:'column',gap:16}}>
             {/* Emoji */}
             <div>
-              <label style={{display:'block',fontSize:11,color:'#94a3b8',marginBottom:8,letterSpacing:.8,textTransform:'uppercase',fontWeight:600}}>Emoji</label>
+              <label style={{display:'block',fontSize:11,color:'var(--text-dim)',marginBottom:8,letterSpacing:.8,textTransform:'uppercase',fontWeight:600}}>Emoji</label>
               <div style={{display:'flex',flexWrap:'wrap',gap:7}}>
                 {EMOJIS.map(e=>(
                   <button key={e} onClick={()=>setEmoji(e)} style={{
@@ -154,18 +154,18 @@ export default function Announcements({gymProfile}) {
             </div>
 
             <div>
-              <label style={{display:'block',fontSize:11,color:'#94a3b8',marginBottom:7,letterSpacing:.8,textTransform:'uppercase',fontWeight:600}}>Title *</label>
+              <label style={{display:'block',fontSize:11,color:'var(--text-dim)',marginBottom:7,letterSpacing:.8,textTransform:'uppercase',fontWeight:600}}>Title *</label>
               <input style={inp} placeholder="e.g. New Equipment Arrived!" value={title} onChange={e=>setTitle(e.target.value)} onFocus={F} onBlur={Bl}/>
             </div>
 
             <div>
-              <label style={{display:'block',fontSize:11,color:'#94a3b8',marginBottom:7,letterSpacing:.8,textTransform:'uppercase',fontWeight:600}}>Message *</label>
+              <label style={{display:'block',fontSize:11,color:'var(--text-dim)',marginBottom:7,letterSpacing:.8,textTransform:'uppercase',fontWeight:600}}>Message *</label>
               <textarea style={{...inp,resize:'vertical',minHeight:100,lineHeight:1.6}} placeholder="Write your announcement..." value={body} onChange={e=>setBody(e.target.value)} onFocus={F} onBlur={Bl}/>
             </div>
 
             {/* File upload */}
             <div>
-              <label style={{display:'block',fontSize:11,color:'#94a3b8',marginBottom:8,letterSpacing:.8,textTransform:'uppercase',fontWeight:600}}>
+              <label style={{display:'block',fontSize:11,color:'var(--text-dim)',marginBottom:8,letterSpacing:.8,textTransform:'uppercase',fontWeight:600}}>
                 Attach Image or Video (optional)
               </label>
               <input ref={fileRef} type="file" accept="image/*,video/*" onChange={handleFile} style={{display:'none'}}/>
@@ -180,7 +180,7 @@ export default function Announcements({gymProfile}) {
                 onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(99,102,241,.3)';e.currentTarget.style.background='rgba(99,102,241,.04)'}}>
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                   <span style={{fontSize:13,fontWeight:600}}>Click to upload image or video</span>
-                  <span style={{fontSize:11,color:'#64748b'}}>Max 10MB · JPG, PNG, GIF, MP4, MOV</span>
+                  <span style={{fontSize:11,color:'var(--text-muted)'}}>Max 10MB · JPG, PNG, GIF, MP4, MOV</span>
                 </button>
               ) : (
                 <div style={{borderRadius:12,border:'1px solid rgba(99,102,241,.3)',background:'rgba(99,102,241,.06)',overflow:'hidden'}}>
@@ -189,7 +189,7 @@ export default function Announcements({gymProfile}) {
                     : <video src={mediaFile.dataUrl} controls style={{width:'100%',maxHeight:220,display:'block'}}/>
                   }
                   <div style={{padding:'10px 14px',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-                    <span style={{fontSize:12,color:'#94a3b8',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',flex:1}}>{mediaFile.name}</span>
+                    <span style={{fontSize:12,color:'var(--text-dim)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',flex:1}}>{mediaFile.name}</span>
                     <button onClick={()=>{setMediaFile(null);fileRef.current.value=''}} style={{background:'rgba(244,63,94,.1)',border:'none',color:'#fb7185',cursor:'pointer',padding:'4px 10px',borderRadius:6,fontSize:11,fontWeight:600,marginLeft:10,flexShrink:0}}>Remove</button>
                   </div>
                 </div>
@@ -198,10 +198,10 @@ export default function Announcements({gymProfile}) {
 
             {/* Preview */}
             {(title||body) && (
-              <div style={{padding:16,borderRadius:12,background:'rgba(255,255,255,.03)',border:'1px solid rgba(255,255,255,.06)'}}>
-                <div style={{fontSize:10,color:'#94a3b8',marginBottom:8,fontWeight:700,letterSpacing:1,textTransform:'uppercase'}}>Preview</div>
+              <div style={{padding:16,borderRadius:12,background:'var(--card2)',border:'1px solid var(--border)'}}>
+                <div style={{fontSize:10,color:'var(--text-dim)',marginBottom:8,fontWeight:700,letterSpacing:1,textTransform:'uppercase'}}>Preview</div>
                 <div style={{fontWeight:700,fontSize:14,marginBottom:6}}>{emoji} {title}</div>
-                <div style={{fontSize:13,color:'#94a3b8',lineHeight:1.65}}>{body}</div>
+                <div style={{fontSize:13,color:'var(--text-dim)',lineHeight:1.65}}>{body}</div>
               </div>
             )}
 
@@ -239,7 +239,7 @@ export default function Announcements({gymProfile}) {
       )}
 
       {/* List */}
-      <div style={{fontSize:11,color:'#94a3b8',letterSpacing:1,textTransform:'uppercase',fontWeight:700,marginBottom:14}}>
+      <div style={{fontSize:11,color:'var(--text-dim)',letterSpacing:1,textTransform:'uppercase',fontWeight:700,marginBottom:14}}>
         Recent Announcements ({announcements.length})
       </div>
       {announcements.length === 0
@@ -249,7 +249,7 @@ export default function Announcements({gymProfile}) {
           </div>
         : <div style={{display:'flex',flexDirection:'column',gap:12}}>
             {announcements.map(a=>(
-              <div key={a.id} style={{background:'linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.02))',border:'1px solid rgba(255,255,255,.07)',borderRadius:20,overflow:'hidden',transition:'border-color .2s'}}
+              <div key={a.id} style={{background:'var(--card2)',border:'1px solid var(--border)',borderRadius:20,overflow:'hidden',transition:'border-color .2s'}}
                 onMouseEnter={e=>e.currentTarget.style.borderColor='rgba(99,102,241,.2)'}
                 onMouseLeave={e=>e.currentTarget.style.borderColor='rgba(255,255,255,.07)'}>
                 {/* Media */}
@@ -264,7 +264,7 @@ export default function Announcements({gymProfile}) {
                       <div style={{width:42,height:42,borderRadius:12,background:'rgba(99,102,241,.15)',border:'1px solid rgba(99,102,241,.2)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:20,flexShrink:0}}>{a.emoji}</div>
                       <div>
                         <div style={{fontWeight:700,fontSize:15}}>{a.title}</div>
-                        <div style={{fontSize:11,color:'#94a3b8',marginTop:2}}>{timeAgo(a.createdAt)} · {a.gymName}</div>
+                        <div style={{fontSize:11,color:'var(--text-dim)',marginTop:2}}>{timeAgo(a.createdAt)} · {a.gymName}</div>
                       </div>
                     </div>
                     <button onClick={()=>deleteAnn(a.id)} style={{background:'none',border:'none',color:'#4b5563',cursor:'pointer',padding:4,transition:'color .15s',flexShrink:0}}
