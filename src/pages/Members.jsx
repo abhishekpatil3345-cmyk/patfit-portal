@@ -60,7 +60,7 @@ export default function Members() {
             <p className="page-subtitle" style={{marginTop:4}}>
               <span style={{color:'#06B6D4',fontWeight:700}}>{active.length}</span> active ·{' '}
               <span style={{color:'#F59E0B',fontWeight:700}}>{paused.length}</span> paused ·{' '}
-              <span style={{color:'#64748b',fontWeight:700}}>{left.length}</span> left
+              <span style={{color:'var(--text-muted)',fontWeight:700}}>{left.length}</span> left
             </p>
           </div>
           <button className="btn-primary" onClick={()=>navigate('/members/add')}>
@@ -124,7 +124,7 @@ export default function Members() {
               {list.length === 0 ? (
                 <tr>
                   <td colSpan="6" style={{textAlign:'center',padding:'48px 0'}}>
-                    <div style={{color:'#334155',fontSize:13}}>
+                    <div style={{color:'var(--text-muted)',fontSize:13}}>
                       {search ? 'No members match your search' : 'No members in this category'}
                     </div>
                   </td>
@@ -142,13 +142,13 @@ export default function Members() {
                         <div>
                           <div style={{fontWeight:700,fontSize:13}}>{m.name}</div>
                           <div style={{marginTop:2}}>
-                            {m.status==='left'&&<span style={{fontSize:9,padding:'2px 7px',borderRadius:20,background:'rgba(255,255,255,.06)',color:'#6b7280',fontWeight:700}}>Left</span>}
+                            {m.status==='left'&&<span style={{fontSize:9,padding:'2px 7px',borderRadius:20,background:'var(--card2)',color:'#6b7280',fontWeight:700}}>Left</span>}
                             {m.status==='paused'&&<span style={{fontSize:9,padding:'2px 7px',borderRadius:20,background:'rgba(245,158,11,.1)',color:'#fbbf24',fontWeight:700}}>Paused</span>}
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td onClick={()=>navigate(`/members/${m.id}`)} style={{cursor:'pointer',color:'#94a3b8',fontSize:13}}>{m.phone}</td>
+                    <td onClick={()=>navigate(`/members/${m.id}`)} style={{cursor:'pointer',color:'var(--text-dim)',fontSize:13}}>{m.phone}</td>
                     <td onClick={()=>navigate(`/members/${m.id}`)} className="hide-mobile" style={{cursor:'pointer',fontSize:13}}>{m.plan}</td>
                     <td onClick={()=>navigate(`/members/${m.id}`)} style={{cursor:'pointer',color:'var(--secondary)',fontWeight:700,fontSize:13}}>₹{Number(m.planAmount)?.toLocaleString('en-IN')}</td>
                     <td onClick={()=>navigate(`/members/${m.id}`)} style={{cursor:'pointer'}}>
@@ -169,7 +169,7 @@ export default function Members() {
                       <br/>
                       {editingRole===m.id ? (
                         <div style={{position:'absolute',right:0,top:0,background:'#0f172a',border:'1px solid rgba(99,102,241,.3)',borderRadius:12,padding:8,zIndex:30,minWidth:150,boxShadow:'0 12px 40px rgba(0,0,0,.5)'}}>
-                          <div style={{fontSize:9,color:'#94a3b8',padding:'3px 8px 8px',fontWeight:700,letterSpacing:.8}}>CHANGE ROLE</div>
+                          <div style={{fontSize:9,color:'var(--text-dim)',padding:'3px 8px 8px',fontWeight:700,letterSpacing:.8}}>CHANGE ROLE</div>
                           {TYPES.map(t=>{
                             const [bg,clr] = roleColor[t]||['rgba(255,255,255,.08)','#94a3b8']
                             return (
@@ -187,12 +187,12 @@ export default function Members() {
                               </button>
                             )
                           })}
-                          <button onClick={()=>setEditingRole(null)} style={{width:'100%',padding:'6px',marginTop:4,borderRadius:8,border:'1px solid rgba(255,255,255,.08)',background:'transparent',color:'#64748b',fontSize:11,cursor:'pointer',fontFamily:'Plus Jakarta Sans,sans-serif'}}>✕ Cancel</button>
+                          <button onClick={()=>setEditingRole(null)} style={{width:'100%',padding:'6px',marginTop:4,borderRadius:8,border:'1px solid rgba(255,255,255,.08)',background:'transparent',color:'var(--text-muted)',fontSize:11,cursor:'pointer',fontFamily:'Plus Jakarta Sans,sans-serif'}}>✕ Cancel</button>
                         </div>
                       ) : (
                         <button onClick={()=>setEditingRole(m.id)} style={{
                           padding:'3px 9px',borderRadius:6,border:'1px solid rgba(255,255,255,.07)',
-                          background:'transparent',color:'#64748b',fontSize:10,cursor:'pointer',
+                          background:'transparent',color:'var(--text-muted)',fontSize:10,cursor:'pointer',
                           fontWeight:600,transition:'all .15s',fontFamily:'Plus Jakarta Sans,sans-serif',
                         }}
                         onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(99,102,241,.35)';e.currentTarget.style.color='#818cf8'}}
@@ -209,7 +209,7 @@ export default function Members() {
         </div>
 
         {list.length > 0 && (
-          <div style={{marginTop:10,fontSize:11,color:'#334155',textAlign:'center'}}>
+          <div style={{marginTop:10,fontSize:11,color:'var(--text-muted)',textAlign:'center'}}>
             Showing {list.length} of {members.length} members · Click any row to view details
           </div>
         )}

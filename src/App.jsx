@@ -59,13 +59,17 @@ html,body,#root{height:100%;font-family:'Plus Jakarta Sans',sans-serif;-webkit-f
 }
 html.light{
   color-scheme:light;
-  --bg:#f0f4ff;--bg2:#e4eaff;--bg3:#d6dfff;
-  --card:rgba(255,255,255,.95);--card2:rgba(255,255,255,.75);
-  --border:rgba(99,102,241,.12);--border2:rgba(99,102,241,.25);
-  --text:#0f172a;--text-dim:#475569;--text-muted:#94a3b8;
-  --glass:rgba(255,255,255,.7);
-  --sidebar-bg:rgba(244,246,255,.97);--topbar-bg:rgba(244,246,255,.97);
+  --bg:#eef2fb;--bg2:#e0e7f8;--bg3:#cdd7f5;
+  --card:rgba(255,255,255,.98);--card2:rgba(255,255,255,.85);
+  --border:rgba(99,102,241,.14);--border2:rgba(99,102,241,.3);
+  --text:#0f172a;--text-dim:#374151;--text-muted:#6b7280;
+  --glass:rgba(255,255,255,.75);
+  --sidebar-bg:rgba(240,245,255,.98);--topbar-bg:rgba(240,245,255,.98);
+  --primary:#5254CC;--primary-glow:rgba(82,84,204,.15);
 }
+html.light .stat-card{background:rgba(255,255,255,.95)!important}
+html.light .table-wrap{background:rgba(255,255,255,.95)!important}
+html.light .community-post{background:rgba(255,255,255,.98)!important}
 body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.02'/%3E%3C/svg%3E");
   background-size:200px 200px;}

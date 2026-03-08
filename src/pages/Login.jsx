@@ -17,18 +17,7 @@ export default function Login() {
 
   // Handle redirect result from Google sign-in
   useEffect(() => {
-    setGoogleLoading(true)
-    getRedirectResult(auth).then(result => {
-      if (result?.user) { /* auth state change handles redirect */ }
-    }).catch(e => {
-      if (e.code && e.code !== 'auth/popup-closed-by-user') {
-        const m = {
-          'auth/unauthorized-domain': 'This domain is not authorized. Please contact support.',
-          'auth/operation-not-allowed': 'Google sign-in is not enabled. Please contact support.',
-        }
-        setError(m[e.code] || 'Google sign-in failed. Please use email/password.')
-      }
-    }).finally(() => setGoogleLoading(false))
+    getRedirectResult(auth).catch(() => {})
   }, [])
 
   // Particle network
@@ -127,12 +116,12 @@ export default function Login() {
     try {
       await signInWithPopup(auth, googleProvider)
     } catch(e) {
-      if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-allowed') {
-        try { await signInWithRedirect(auth, googleProvider) } catch(e2) { setError('Google sign-in failed. Please use email/password.') }
+      if (e.code === 'auth/popup-blocked') {
+        try { await signInWithRedirect(auth, googleProvider) } catch(_) {}
       } else if (e.code === 'auth/unauthorized-domain') {
-        setError('Domain not authorized in Firebase. Please add this domain in Firebase Console → Authentication → Settings → Authorized Domains.')
+        setError('Google sign-in: add your domain in Firebase Console → Authentication → Authorized Domains.')
       } else if (e.code !== 'auth/popup-closed-by-user') {
-        setError('Google sign-in failed. Please try email/password or check Firebase authorized domains.')
+        setError('Google sign-in failed. Try email/password instead.')
       }
     }
     setGoogleLoading(false)

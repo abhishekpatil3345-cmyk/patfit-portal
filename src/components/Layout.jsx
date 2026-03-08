@@ -125,7 +125,7 @@ const SidebarContent = ({gymProfile, onClose}) => {
       <div style={{padding:'0 20px 18px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
         <Logo/>
         {onClose && (
-          <button onClick={onClose} style={{background:'rgba(255,255,255,.05)',border:'1px solid rgba(255,255,255,.08)',color:'#94a3b8',cursor:'pointer',padding:'5px 6px',borderRadius:7,display:'flex',transition:'all .2s'}}
+          <button onClick={onClose} style={{background:'var(--card2)',border:'1px solid rgba(255,255,255,.08)',color:'var(--text-dim)',cursor:'pointer',padding:'5px 6px',borderRadius:7,display:'flex',transition:'all .2s'}}
             onMouseEnter={e=>{e.currentTarget.style.color='#fff';e.currentTarget.style.background='rgba(255,255,255,.09)'}}
             onMouseLeave={e=>{e.currentTarget.style.color='#94a3b8';e.currentTarget.style.background='rgba(255,255,255,.05)'}}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>

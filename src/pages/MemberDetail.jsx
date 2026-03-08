@@ -120,7 +120,7 @@ export default function MemberDetail({gymProfile}) {
             <h1 style={{fontSize:24,fontWeight:800,letterSpacing:-.5,marginBottom:8}}>{member.name}</h1>
             <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
               <span style={{fontSize:11,padding:'3px 10px',borderRadius:20,background:rbg,color:rtxt,fontWeight:700}}>{member.memberType||'Member'}</span>
-              {isLeft && <span style={{fontSize:11,padding:'3px 10px',borderRadius:20,background:'rgba(255,255,255,.06)',color:'#6b7280',fontWeight:600}}>Left</span>}
+              {isLeft && <span style={{fontSize:11,padding:'3px 10px',borderRadius:20,background:'var(--card2)',color:'#6b7280',fontWeight:600}}>Left</span>}
               {isPaused && <span style={{fontSize:11,padding:'3px 10px',borderRadius:20,background:'rgba(245,158,11,.1)',color:'#fbbf24',fontWeight:600}}>Paused</span>}
               {!isLeft && !isPaused && (
                 <span style={{fontSize:11,padding:'3px 10px',borderRadius:20,fontWeight:600,

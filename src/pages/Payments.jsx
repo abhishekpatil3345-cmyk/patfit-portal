@@ -169,7 +169,7 @@ export default function Payments() {
               <button key={s} className={`tab-btn${subTab===s?' active':''}`} onClick={()=>setSubTab(s)}>{l}</button>
             ))}
           </div>
-          <div style={{fontSize:12,color:'#64748b',fontWeight:600}}>
+          <div style={{fontSize:12,color:'var(--text-muted)',fontWeight:600}}>
             {displayList.length} members · Period: {period}
           </div>
         </div>
@@ -187,7 +187,7 @@ export default function Payments() {
             </thead>
             <tbody>
               {displayList.length === 0 ? (
-                <tr><td colSpan="5" style={{textAlign:'center',padding:'40px 0',color:'#334155',fontSize:13}}>No members in this category</td></tr>
+                <tr><td colSpan="5" style={{textAlign:'center',padding:'40px 0',color:'var(--text-muted)',fontSize:13}}>No members in this category</td></tr>
               ) : displayList.map(m => {
                 const [rbg,rtxt] = roleColor[m.memberType]||['rgba(255,255,255,.06)','#94a3b8']
                 return (
@@ -203,7 +203,7 @@ export default function Payments() {
                         </div>
                       </div>
                     </td>
-                    <td className="hide-mobile" style={{color:'#94a3b8',fontSize:13}}>{m.plan}</td>
+                    <td className="hide-mobile" style={{color:'var(--text-dim)',fontSize:13}}>{m.plan}</td>
                     <td style={{color:'var(--secondary)',fontWeight:700,fontSize:13}}>₹{Number(m.planAmount)?.toLocaleString('en-IN')}</td>
                     <td>
                       <span className={`badge badge-${m.paymentStatus==='paid'?'paid':'overdue'}`}>
