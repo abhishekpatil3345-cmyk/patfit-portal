@@ -111,13 +111,13 @@ export default function Announcements({gymProfile}) {
         <div style={{position:'absolute',top:-40,right:-40,width:160,height:160,borderRadius:'50%',background:'radial-gradient(circle,rgba(196,241,53,.05),transparent 70%)',pointerEvents:'none'}}/>
         <div style={{position:'relative',display:'flex',justifyContent:'space-between',alignItems:'flex-start',flexWrap:'wrap',gap:14}}>
           <div>
-            <div style={{fontSize:10,color:'#C4F135',fontWeight:700,letterSpacing:2,textTransform:'uppercase',marginBottom:6}}>Member Communications</div>
+            <div style={{fontSize:10,color:'#6366F1',fontWeight:700,letterSpacing:2,textTransform:'uppercase',marginBottom:6}}>Member Communications</div>
             <h1 className="page-title">
               <span style={{color:'var(--text)'}}>Gym </span>
-              <span style={{background:'linear-gradient(135deg,#C4F135,#a3d000)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>Announcements</span>
+              <span style={{background:'linear-gradient(135deg,#6366F1,#06B6D4)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>Announcements</span>
             </h1>
             <p className="page-subtitle" style={{marginTop:4}}>
-              <span style={{color:'#C4F135',fontWeight:700}}>{activeMembers.length}</span> active members can be notified
+              <span style={{color:'#6366F1',fontWeight:700}}>{activeMembers.length}</span> active members can be notified
             </p>
           </div>
           <button className="btn-primary" onClick={()=>setShowForm(!showForm)}>

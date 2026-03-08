@@ -54,7 +54,7 @@ export default function Members() {
           <div>
             <div style={{fontSize:10,color:'var(--secondary)',fontWeight:700,letterSpacing:2,textTransform:'uppercase',marginBottom:6}}>Member Management</div>
             <h1 className="page-title">
-              <span style={{background:'linear-gradient(135deg,#fff,rgba(255,255,255,.7))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>Your </span>
+              <span style={{background:'linear-gradient(135deg,#6366F1,#06B6D4)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>Your </span>
               <span style={{background:'linear-gradient(135deg,#6366F1,#06B6D4)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>Members</span>
             </h1>
             <p className="page-subtitle" style={{marginTop:4}}>

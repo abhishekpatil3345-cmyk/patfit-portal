@@ -420,7 +420,7 @@ export default function Dashboard({gymProfile}) {
           <div className="action-btns-row" style={{display:'flex',gap:10,flexWrap:'wrap'}}>
             {[
               {label:'Add Member',emoji:'👤',action:()=>navigate('/members/add'),color:'#6366F1',glow:'rgba(99,102,241,.18)'},
-              {label:'Announce',emoji:'📢',action:()=>navigate('/announcements'),color:'#C4F135',glow:'rgba(196,241,53,.15)'},
+              {label:'Announce',emoji:'📢',action:()=>navigate('/announcements'),color:'#818cf8',glow:'rgba(129,140,248,.15)'},
               {label:'Community',emoji:'💬',action:()=>navigate('/community'),color:'#06B6D4',glow:'rgba(6,182,212,.15)'},
               {label:'Payments',emoji:'💳',action:()=>navigate('/payments'),color:'#10B981',glow:'rgba(16,185,129,.15)'},
               {label:'Gym Profile',emoji:'🏋️',action:()=>navigate('/profile'),color:'#F59E0B',glow:'rgba(245,158,11,.15)'},
