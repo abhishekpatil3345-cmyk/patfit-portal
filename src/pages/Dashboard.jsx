@@ -35,8 +35,8 @@ function RevenueChart({ members }) {
       <div style={{position:'absolute',top:0,left:0,right:0,height:2,background:'linear-gradient(90deg,#6366F1,#06B6D4,transparent)'}}/>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:20}}>
         <div>
-          <div style={{fontSize:10,color:'var(--text-dim)',letterSpacing:1.2,textTransform:'uppercase',fontWeight:700,marginBottom:5}}>Monthly Revenue</div>
-          <div style={{fontSize:26,fontWeight:800,background:'linear-gradient(135deg,var(--gradient-text-from),var(--gradient-text-to))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>
+          <div style={{fontSize:10,color:'#94a3b8',letterSpacing:1.2,textTransform:'uppercase',fontWeight:700,marginBottom:5}}>Monthly Revenue</div>
+          <div style={{fontSize:26,fontWeight:800,background:'linear-gradient(135deg,#fff,#94a3b8)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>
             ₹{totalYear.toLocaleString('en-IN')}
           </div>
           <div style={{fontSize:11,color:'#10B981',marginTop:3,display:'flex',alignItems:'center',gap:4,fontWeight:600}}>
@@ -52,14 +52,14 @@ function RevenueChart({ members }) {
       <div style={{display:'flex',gap:10}}>
         <div style={{display:'flex',flexDirection:'column',justifyContent:'space-between',height:130,paddingBottom:20,flexShrink:0}}>
           {[max, Math.round(max*0.5), 0].map((v,i) => (
-            <div key={i} style={{fontSize:9,color:'var(--chart-label)',fontWeight:500,textAlign:'right',lineHeight:1}}>
+            <div key={i} style={{fontSize:9,color:'#334155',fontWeight:500,textAlign:'right',lineHeight:1}}>
               {v > 999 ? `₹${(v/1000).toFixed(0)}k` : `₹${v}`}
             </div>
           ))}
         </div>
         <div style={{flex:1,position:'relative'}}>
           {[0,50,100].map((pct,i) => (
-            <div key={i} style={{position:'absolute',left:0,right:0,bottom:`${pct/130*110+20}px`,height:1,background:'var(--card2)',pointerEvents:'none'}}/>
+            <div key={i} style={{position:'absolute',left:0,right:0,bottom:`${pct/130*110+20}px`,height:1,background:'rgba(255,255,255,.04)',pointerEvents:'none'}}/>
           ))}
           <div style={{display:'flex',alignItems:'flex-end',gap:4,height:130}}>
             {bars.map((b,i) => {
@@ -69,8 +69,8 @@ function RevenueChart({ members }) {
                 <div key={i} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',gap:4,position:'relative'}}
                   onMouseEnter={()=>setHovered(i)} onMouseLeave={()=>setHovered(null)}>
                   {hovered === i && (
-                    <div style={{position:'absolute',bottom:'100%',left:'50%',transform:'translateX(-50%)',background:'var(--card)',border:'1px solid rgba(99,102,241,.25)',borderRadius:10,padding:'8px 12px',fontSize:11,fontWeight:600,whiteSpace:'nowrap',zIndex:10,marginBottom:7,lineHeight:1.7,boxShadow:'0 8px 24px rgba(0,0,0,.4)'}}>
-                      ₹{b.value.toLocaleString('en-IN')}<br/><span style={{color:'var(--text-dim)',fontSize:10}}>{b.count} members</span>
+                    <div style={{position:'absolute',bottom:'100%',left:'50%',transform:'translateX(-50%)',background:'#1e293b',border:'1px solid rgba(99,102,241,.25)',borderRadius:10,padding:'8px 12px',fontSize:11,fontWeight:600,whiteSpace:'nowrap',zIndex:10,marginBottom:7,lineHeight:1.7,boxShadow:'0 8px 24px rgba(0,0,0,.4)'}}>
+                      ₹{b.value.toLocaleString('en-IN')}<br/><span style={{color:'#94a3b8',fontSize:10}}>{b.count} members</span>
                     </div>
                   )}
                   <div style={{
@@ -114,18 +114,18 @@ function RetentionChart({ members }) {
     <div style={{background:'var(--card2)',border:'1px solid var(--border)',borderRadius:20,padding:24,height:'100%',position:'relative',overflow:'hidden'}}>
       <div style={{position:'absolute',top:0,left:0,right:0,height:2,background:'linear-gradient(90deg,#10B981,transparent)'}}/>
       <div style={{marginBottom:16}}>
-        <div style={{fontSize:10,color:'var(--text-dim)',letterSpacing:1.2,textTransform:'uppercase',fontWeight:700,marginBottom:10}}>Member Flow</div>
+        <div style={{fontSize:10,color:'#94a3b8',letterSpacing:1.2,textTransform:'uppercase',fontWeight:700,marginBottom:10}}>Member Flow</div>
         <div style={{display:'flex',gap:14}}>
-          <span style={{fontSize:12,display:'flex',alignItems:'center',gap:5,fontWeight:600,color:'var(--text-dim)'}}>
+          <span style={{fontSize:12,display:'flex',alignItems:'center',gap:5,fontWeight:600,color:'rgba(255,255,255,.7)'}}>
             <span style={{width:8,height:8,borderRadius:2,background:'linear-gradient(135deg,#10B981,#34d399)',display:'inline-block'}}/>Joined
           </span>
-          <span style={{fontSize:12,display:'flex',alignItems:'center',gap:5,fontWeight:600,color:'var(--text-dim)'}}>
+          <span style={{fontSize:12,display:'flex',alignItems:'center',gap:5,fontWeight:600,color:'rgba(255,255,255,.7)'}}>
             <span style={{width:8,height:8,borderRadius:2,background:'linear-gradient(135deg,#F43F5E,#fb7185)',display:'inline-block'}}/>Left
           </span>
         </div>
       </div>
       {data.length === 0 ? (
-        <div style={{height:100,display:'flex',alignItems:'center',justifyContent:'center',color:'var(--chart-label)',fontSize:13}}>No data yet</div>
+        <div style={{height:100,display:'flex',alignItems:'center',justifyContent:'center',color:'#334155',fontSize:13}}>No data yet</div>
       ) : (
         <>
           <div style={{display:'flex',alignItems:'flex-end',gap:6,height:90,paddingBottom:4}}>
@@ -137,7 +137,7 @@ function RetentionChart({ members }) {
             ))}
           </div>
           <div style={{display:'flex',gap:6,marginTop:6}}>
-            {data.map((d, i) => <div key={i} style={{flex:1,fontSize:9,color:'var(--chart-label)',textAlign:'center'}}>{d.month}</div>)}
+            {data.map((d, i) => <div key={i} style={{flex:1,fontSize:9,color:'#334155',textAlign:'center'}}>{d.month}</div>)}
           </div>
         </>
       )}
@@ -168,7 +168,7 @@ const StatCard = ({label, value, sub, color, icon, trend, sparkData}) => (
   <div className="stat-card" style={{borderLeft:`3px solid ${color}`,paddingLeft:18}}>
     <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:10}}>
       <div>
-        <div style={{fontSize:10,color:'var(--text-dim)',textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:6}}>{label}</div>
+        <div style={{fontSize:10,color:'#94a3b8',textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:6}}>{label}</div>
         <div style={{fontSize:28,fontWeight:800,color,lineHeight:1}}>{value}</div>
       </div>
       <div style={{width:40,height:40,borderRadius:11,background:`${color}15`,border:`1px solid ${color}25`,display:'flex',alignItems:'center',justifyContent:'center',color,flexShrink:0}}>
@@ -233,7 +233,7 @@ export default function Dashboard({gymProfile}) {
     <div style={{minHeight:'100vh',animation:'fadeIn .45s cubic-bezier(.16,1,.3,1)'}}>
 
       {/* ── Header ── */}
-      <div style={{padding:'28px 32px 24px',borderBottom:'1px solid var(--border)',position:'relative',overflow:'hidden'}}>
+      <div style={{padding:'28px 32px 24px',borderBottom:'1px solid rgba(255,255,255,.06)',position:'relative',overflow:'hidden'}}>
         <div style={{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(99,102,241,.05),transparent)',pointerEvents:'none'}}/>
         <div style={{position:'absolute',top:-50,right:-50,width:200,height:200,borderRadius:'50%',background:'radial-gradient(circle,rgba(6,182,212,.06),transparent 70%)',pointerEvents:'none'}}/>
         <div style={{position:'relative'}}>
@@ -247,7 +247,7 @@ export default function Dashboard({gymProfile}) {
               welcome back
             </span> 👋
           </h1>
-          <p style={{color:'var(--text-dim)',fontSize:13,marginTop:5}}>Here's what's happening at your gym today</p>
+          <p style={{color:'#94a3b8',fontSize:13,marginTop:5}}>Here's what's happening at your gym today</p>
         </div>
       </div>
 
@@ -270,7 +270,7 @@ export default function Dashboard({gymProfile}) {
           }
           <div style={{flex:1,minWidth:0,position:'relative'}}>
             <div style={{fontWeight:800,fontSize:17}}>{gymProfile?.gymName||'Your Gym'}</div>
-            <div style={{fontSize:12,color:'var(--text-dim)',marginTop:2,display:'flex',gap:14,flexWrap:'wrap'}}>
+            <div style={{fontSize:12,color:'#94a3b8',marginTop:2,display:'flex',gap:14,flexWrap:'wrap'}}>
               {gymProfile?.city && <span style={{display:'flex',alignItems:'center',gap:4}}>📍 {gymProfile.city}</span>}
               {gymProfile?.openTime && <span style={{display:'flex',alignItems:'center',gap:4}}>⏰ {gymProfile.openTime}–{gymProfile.closeTime}</span>}
             </div>
@@ -290,7 +290,7 @@ export default function Dashboard({gymProfile}) {
                   {s.arrow==='up'&&<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={s.color} strokeWidth="3" strokeLinecap="round"><polyline points="18 15 12 9 6 15"/></svg>}
                   {s.arrow==='down'&&<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={s.color} strokeWidth="3" strokeLinecap="round"><polyline points="6 9 12 15 18 9"/></svg>}
                 </div>
-                <div style={{fontSize:9,color:'var(--text-muted)',fontWeight:700,marginTop:1,letterSpacing:.5}}>{s.label}</div>
+                <div style={{fontSize:9,color:'#64748b',fontWeight:700,marginTop:1,letterSpacing:.5}}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -351,16 +351,16 @@ export default function Dashboard({gymProfile}) {
               </button>
             </div>
             {recent.length===0
-              ? <div style={{textAlign:'center',padding:'24px 0',color:'var(--chart-label)'}}>
+              ? <div style={{textAlign:'center',padding:'24px 0',color:'#334155'}}>
                   <div style={{fontSize:28,marginBottom:8}}>👥</div>
                   <div style={{fontSize:13}}>No members yet</div>
                 </div>
               : recent.map((m,idx)=>(
               <div key={m.id} onClick={()=>navigate(`/members/${m.id}`)}
-                style={{display:'flex',alignItems:'center',gap:10,padding:'10px 0',borderBottom:'1px solid var(--border)',cursor:'pointer',transition:'all .2s',borderRadius:0}}
+                style={{display:'flex',alignItems:'center',gap:10,padding:'10px 0',borderBottom:'1px solid rgba(255,255,255,.04)',cursor:'pointer',transition:'all .2s',borderRadius:0}}
                 onMouseEnter={e=>{e.currentTarget.style.paddingLeft='6px';e.currentTarget.style.opacity='.85'}}
                 onMouseLeave={e=>{e.currentTarget.style.paddingLeft='0';e.currentTarget.style.opacity='1'}}>
-                <div style={{width:34,height:34,borderRadius:10,background:'linear-gradient(135deg,#6366F1,#06B6D4)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:12,color:'var(--text)',flexShrink:0,boxShadow:'0 4px 10px rgba(99,102,241,.25)'}}>
+                <div style={{width:34,height:34,borderRadius:10,background:'linear-gradient(135deg,#6366F1,#06B6D4)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:12,color:'#fff',flexShrink:0,boxShadow:'0 4px 10px rgba(99,102,241,.25)'}}>
                   {m.name?.[0]?.toUpperCase()}
                 </div>
                 <div style={{flex:1,minWidth:0}}>
@@ -392,20 +392,20 @@ export default function Dashboard({gymProfile}) {
               </button>
             </div>
             {communityPosts.length === 0
-              ? <div style={{textAlign:'center',padding:'24px 0',color:'var(--chart-label)'}}>
+              ? <div style={{textAlign:'center',padding:'24px 0',color:'#334155'}}>
                   <div style={{fontSize:28,marginBottom:8}}>💬</div>
                   <div style={{fontSize:13}}>No posts yet</div>
-                  <div style={{fontSize:11,marginTop:4,color:'var(--text-muted)'}}>Members will post here from the app</div>
+                  <div style={{fontSize:11,marginTop:4,color:'#475569'}}>Members will post here from the app</div>
                 </div>
               : communityPosts.map(p=>(
-              <div key={p.id} style={{padding:'10px 0',borderBottom:'1px solid var(--border)'}}>
+              <div key={p.id} style={{padding:'10px 0',borderBottom:'1px solid rgba(255,255,255,.04)'}}>
                 <div style={{display:'flex',gap:10,alignItems:'flex-start'}}>
                   <div style={{width:30,height:30,borderRadius:9,background:'linear-gradient(135deg,#6366F1,#06B6D4)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,flexShrink:0}}>
                     {p.memberName?.[0]?.toUpperCase()||'?'}
                   </div>
                   <div style={{flex:1}}>
                     <div style={{fontSize:12,fontWeight:700}}>{p.memberName}</div>
-                    <div style={{fontSize:12,color:'var(--text-dim)',marginTop:2,lineHeight:1.5}}>{p.text}</div>
+                    <div style={{fontSize:12,color:'#94a3b8',marginTop:2,lineHeight:1.5}}>{p.text}</div>
                   </div>
                 </div>
               </div>
@@ -414,9 +414,9 @@ export default function Dashboard({gymProfile}) {
         </div>
 
         {/* ── Quick Actions ── */}
-        <div style={{background:'linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.015))',border:'1px solid var(--border)',borderRadius:20,padding:22,position:'relative',overflow:'hidden'}}>
+        <div style={{background:'var(--card2)',border:'1px solid var(--border)',borderRadius:20,padding:22,position:'relative',overflow:'hidden'}}>
           <div style={{position:'absolute',top:0,left:0,right:0,height:1,background:'linear-gradient(90deg,transparent,rgba(196,241,53,.2),transparent)'}}/>
-          <div style={{fontSize:10,fontWeight:700,color:'var(--text-dim)',letterSpacing:1.5,textTransform:'uppercase',marginBottom:14}}>Quick Actions</div>
+          <div style={{fontSize:10,fontWeight:700,color:'var(--text-muted)',letterSpacing:1.5,textTransform:'uppercase',marginBottom:14}}>Quick Actions</div>
           <div className="action-btns-row" style={{display:'flex',gap:10,flexWrap:'wrap'}}>
             {[
               {label:'Add Member',emoji:'👤',action:()=>navigate('/members/add'),primary:true},
@@ -429,7 +429,7 @@ export default function Dashboard({gymProfile}) {
                 flex:1,minWidth:90,padding:'14px 10px',borderRadius:14,
                 border:a.primary?'none':'1px solid var(--border)',
                 background:a.primary?'linear-gradient(135deg,#6366F1,#06B6D4)':'var(--card2)',
-                color:a.primary?'#fff':'#94a3b8',fontWeight:600,cursor:'pointer',fontSize:13,
+                color:a.primary?'#fff':'var(--text-dim)',fontWeight:600,cursor:'pointer',fontSize:13,
                 display:'flex',flexDirection:'column',alignItems:'center',gap:7,
                 transition:'all .25s cubic-bezier(.16,1,.3,1)',
                 boxShadow:a.primary?'0 6px 20px rgba(99,102,241,.3)':'none',
@@ -439,7 +439,7 @@ export default function Dashboard({gymProfile}) {
               onMouseEnter={e=>{
                 e.currentTarget.style.transform='translateY(-3px)'
                 if(a.primary) e.currentTarget.style.boxShadow='0 12px 30px rgba(99,102,241,.4)'
-                else {e.currentTarget.style.background='var(--card-hover-bg)';e.currentTarget.style.color='var(--text)';e.currentTarget.style.borderColor='var(--border)'}
+                else {e.currentTarget.style.background='rgba(99,102,241,.08)';e.currentTarget.style.color='var(--text)';e.currentTarget.style.borderColor='rgba(99,102,241,.25)'}
               }}
               onMouseLeave={e=>{
                 e.currentTarget.style.transform='none'

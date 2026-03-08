@@ -1,8 +1,7 @@
 import { useState, useEffect, createContext, useContext } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
-import { doc, getDoc } from 'firebase/firestore'
-import { auth, db } from './firebase'
+import { auth } from './firebase'
 import Layout from './components/Layout'
 import Login from './pages/Login'
 import GymSetup from './pages/GymSetup'
@@ -31,23 +30,9 @@ export default function App() {
   const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
 
   useEffect(() => {
-    return onAuthStateChanged(auth, async u => {
+    return onAuthStateChanged(auth, u => {
       setUser(u)
       if (u) {
-        // Try Firestore first, then fall back to localStorage
-        try {
-          const snap = await getDoc(doc(db, 'gyms', u.uid))
-          if (snap.exists()) {
-            const profile = { uid: u.uid, ...snap.data() }
-            setGymProfile(profile)
-            // Sync to localStorage as cache
-            localStorage.setItem(`gym_${u.uid}`, JSON.stringify(profile))
-            return
-          }
-        } catch(e) {
-          console.warn('Firestore fetch failed, trying localStorage:', e)
-        }
-        // Fallback to localStorage
         const saved = localStorage.getItem(`gym_${u.uid}`)
         setGymProfile(saved ? JSON.parse(saved) : null)
       } else { setGymProfile(undefined) }
@@ -71,9 +56,6 @@ html,body,#root{height:100%;font-family:'Plus Jakarta Sans',sans-serif;-webkit-f
   --sidebar-bg:rgba(2,6,23,.96);--topbar-bg:rgba(2,6,23,.97);
   --sidebar-w:240px;
   --ease-out:cubic-bezier(.16,1,.3,1);
-  --input-bg:#0f172a;--input-border:rgba(255,255,255,.08);
-  --chart-label:#334155;--card-hover-bg:rgba(255,255,255,.07);
-  --gradient-text-from:#fff;--gradient-text-to:#94a3b8;
 }
 html.light{
   color-scheme:light;
@@ -83,24 +65,18 @@ html.light{
   --text:#0f172a;--text-dim:#475569;--text-muted:#94a3b8;
   --glass:rgba(255,255,255,.7);
   --sidebar-bg:rgba(244,246,255,.97);--topbar-bg:rgba(244,246,255,.97);
-  --input-bg:#e4eaff;--input-border:rgba(99,102,241,.18);
-  --chart-label:#64748b;--card-hover-bg:rgba(99,102,241,.06);
-  --gradient-text-from:#0f172a;--gradient-text-to:#475569;
 }
 body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.02'/%3E%3C/svg%3E");
   background-size:200px 200px;}
 input,select,textarea,button{font-family:'Plus Jakarta Sans',sans-serif;}
-input,select,textarea{background-color:var(--input-bg)!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;}
-html:not(.light) input,html:not(.light) select,html:not(.light) textarea{color-scheme:dark}
-html.light input,html.light select,html.light textarea{color-scheme:light}
+html:not(.light) input,html:not(.light) select,html:not(.light) textarea{background-color:#0f172a!important;color:#fff!important;-webkit-text-fill-color:#fff;color-scheme:dark}
+html.light input,html.light select,html.light textarea{background-color:var(--bg2)!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)}
 select option{background:var(--bg2);color:var(--text)}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:var(--bg2)}
 ::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:4px}
 input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.6)}
-html.light input[type="date"]::-webkit-calendar-picker-indicator{filter:none}
-::placeholder{color:var(--text-muted)!important;-webkit-text-fill-color:var(--text-muted)!important;opacity:1!important}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
@@ -138,11 +114,11 @@ html.light input[type="date"]::-webkit-calendar-picker-indicator{filter:none}
 .data-table tr:last-child td{border-bottom:none}
 .table-wrap{background:var(--card2);border-radius:20px;border:1px solid var(--border);overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.08);}
 .tab-bar{display:flex;gap:4px;background:var(--card2);border-radius:10px;padding:4px;border:1px solid var(--border);width:fit-content;flex-wrap:wrap;}
-.tab-btn{padding:8px 16px;border-radius:7px;border:none;cursor:pointer;font-size:12px;font-weight:600;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;color:var(--text-dim);}
+.tab-btn{padding:8px 16px;border-radius:7px;border:none;cursor:pointer;font-size:12px;font-weight:600;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;}
 .tab-btn.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 2px 12px var(--primary-glow)}
-.tab-btn:not(.active){background:transparent}
+.tab-btn:not(.active){background:transparent;color:var(--text-dim)}
 .tab-btn:not(.active):hover{background:rgba(99,102,241,.08);color:var(--text)}
-.input-field{width:100%;padding:11px 15px;border-radius:10px;border:1px solid var(--input-border);background:var(--input-bg)!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.input-field{width:100%;padding:11px 15px;border-radius:10px;border:1px solid var(--border);background:var(--bg2)!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;font-family:'Plus Jakarta Sans',sans-serif;}
 .input-field:focus{border-color:rgba(99,102,241,.45)!important;box-shadow:0 0 0 3px rgba(99,102,241,.1)}
 .input-label{display:block;font-size:11px;color:var(--text-dim);margin-bottom:7px;letter-spacing:.8px;text-transform:uppercase;font-weight:600;}
 .search-wrap{position:relative}
@@ -184,8 +160,6 @@ html.light .cursor-glow{background:radial-gradient(circle,rgba(99,102,241,.05) 0
 .comment-action-btn{font-size:11px;font-weight:600;color:var(--text-muted);background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:color .15s;padding:0;font-family:'Plus Jakarta Sans',sans-serif;}
 .comment-action-btn:hover{color:var(--primary)}
 .comment-action-btn.liked{color:#F43F5E}
-/* Panel/card backgrounds using CSS vars for light mode */
-.panel-bg{background:var(--card2);border:1px solid var(--border);border-radius:20px;position:relative;overflow:hidden}
 @media(max-width:768px){
   .sidebar-desktop{display:none!important}
   .mobile-topbar{display:flex!important}

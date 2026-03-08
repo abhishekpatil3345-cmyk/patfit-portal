@@ -84,7 +84,7 @@ export default function Payments() {
           <div>
             <div style={{fontSize:10,color:'#10B981',fontWeight:700,letterSpacing:2,textTransform:'uppercase',marginBottom:6}}>Financial Overview</div>
             <h1 className="page-title">
-              <span style={{background:'linear-gradient(135deg,#fff,rgba(255,255,255,.7))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>Payment </span>
+              <span style={{color:'var(--text)'}}>Payment </span>
               <span style={{background:'linear-gradient(135deg,#10B981,#06B6D4)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>Tracker</span>
             </h1>
             <p className="page-subtitle" style={{marginTop:4}}>Track collections, overdue, and revenue trends</p>
@@ -94,7 +94,7 @@ export default function Payments() {
               <button key={p} onClick={()=>setPeriod(p)} style={{
                 padding:'8px 16px',border:'none',cursor:'pointer',fontSize:12,fontWeight:600,
                 background:period===p?'linear-gradient(135deg,#6366F1,#06B6D4)':'transparent',
-                color:period===p?'#fff':'#94a3b8',textTransform:'capitalize',transition:'all .2s',
+                color:period===p?'#fff':'var(--text-dim)',textTransform:'capitalize',transition:'all .2s',
                 fontFamily:'Plus Jakarta Sans,sans-serif',
               }}>{p}</button>
             ))}
@@ -117,7 +117,7 @@ export default function Payments() {
             <div key={i} className="stat-card" style={{borderLeft:`3px solid ${c.color}`,paddingLeft:18}}>
               <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:10}}>
                 <div>
-                  <div style={{fontSize:10,color:'var(--text-dim)',textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:6}}>{c.label}</div>
+                  <div style={{fontSize:10,color:'var(--text-muted)',textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:6}}>{c.label}</div>
                   <div style={{fontSize:26,fontWeight:800,color:c.color,lineHeight:1}}>{c.value}</div>
                 </div>
                 <div style={{width:38,height:38,borderRadius:10,background:`${c.color}15`,border:`1px solid ${c.color}25`,display:'flex',alignItems:'center',justifyContent:'center',color:c.color,flexShrink:0}}>{c.icon}</div>
@@ -132,8 +132,8 @@ export default function Payments() {
           <div style={{position:'absolute',top:0,left:0,right:0,height:2,background:'linear-gradient(90deg,#6366F1,#06B6D4,transparent)'}}/>
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:18}}>
             <div>
-              <div style={{fontSize:10,color:'var(--text-dim)',letterSpacing:1.2,textTransform:'uppercase',fontWeight:700}}>Monthly Revenue · {now.getFullYear()}</div>
-              <div style={{fontSize:22,fontWeight:800,marginTop:4}}>₹{barData.reduce((s,b)=>s+b.value,0).toLocaleString('en-IN')}</div>
+              <div style={{fontSize:10,color:'var(--text-muted)',letterSpacing:1.2,textTransform:'uppercase',fontWeight:700}}>Monthly Revenue · {now.getFullYear()}</div>
+              <div style={{fontSize:22,fontWeight:800,marginTop:4,color:'var(--text)'}}>₹{barData.reduce((s,b)=>s+b.value,0).toLocaleString('en-IN')}</div>
             </div>
             <div style={{fontSize:11,color:'#06B6D4',background:'rgba(6,182,212,.1)',padding:'4px 12px',borderRadius:20,border:'1px solid rgba(6,182,212,.2)',fontWeight:700}}>{now.getFullYear()}</div>
           </div>
@@ -145,17 +145,17 @@ export default function Payments() {
                 <div key={i} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',gap:4,position:'relative',height:'100%',justifyContent:'flex-end'}}
                   onMouseEnter={()=>setHovered(i)} onMouseLeave={()=>setHovered(null)}>
                   {hovered===i && (
-                    <div style={{position:'absolute',bottom:'100%',left:'50%',transform:'translateX(-50%)',background:'#1e293b',border:'1px solid rgba(99,102,241,.25)',borderRadius:10,padding:'7px 11px',fontSize:11,fontWeight:600,whiteSpace:'nowrap',zIndex:10,marginBottom:6,lineHeight:1.7,boxShadow:'0 8px 24px rgba(0,0,0,.4)'}}>
+                    <div style={{position:'absolute',bottom:'100%',left:'50%',transform:'translateX(-50%)',background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:10,padding:'7px 11px',fontSize:11,fontWeight:600,whiteSpace:'nowrap',zIndex:10,marginBottom:6,lineHeight:1.7,boxShadow:'0 8px 24px rgba(0,0,0,.2)',color:'var(--text)'}}>
                       ₹{b.value.toLocaleString('en-IN')}<br/><span style={{color:'var(--text-dim)',fontSize:10}}>{b.count} members</span>
                     </div>
                   )}
                   <div style={{
                     width:'100%',height:`${h}%`,borderRadius:'4px 4px 2px 2px',cursor:'default',
-                    background:isCur?'linear-gradient(to top,#6366F1,#06B6D4)':b.value>0?'rgba(99,102,241,.4)':'rgba(255,255,255,.05)',
+                    background:isCur?'linear-gradient(to top,#6366F1,#06B6D4)':b.value>0?'rgba(99,102,241,.4)':'var(--card2)',
                     boxShadow:isCur?'0 0 14px rgba(99,102,241,.4)':'none',
                     opacity:hovered===i||hovered===null?1:.5,transition:'all .2s',
                   }}/>
-                  <div style={{fontSize:9,color:isCur?'#06B6D4':'#334155',fontWeight:isCur?700:400}}>{b.month}</div>
+                  <div style={{fontSize:9,color:isCur?'#06B6D4':'var(--text-muted)',fontWeight:isCur?700:400}}>{b.month}</div>
                 </div>
               )
             })}
@@ -169,7 +169,7 @@ export default function Payments() {
               <button key={s} className={`tab-btn${subTab===s?' active':''}`} onClick={()=>setSubTab(s)}>{l}</button>
             ))}
           </div>
-          <div style={{fontSize:12,color:'var(--text-muted)',fontWeight:600}}>
+          <div style={{fontSize:12,color:'#64748b',fontWeight:600}}>
             {displayList.length} members · Period: {period}
           </div>
         </div>
@@ -187,7 +187,7 @@ export default function Payments() {
             </thead>
             <tbody>
               {displayList.length === 0 ? (
-                <tr><td colSpan="5" style={{textAlign:'center',padding:'40px 0',color:'var(--chart-label)',fontSize:13}}>No members in this category</td></tr>
+                <tr><td colSpan="5" style={{textAlign:'center',padding:'40px 0',color:'#334155',fontSize:13}}>No members in this category</td></tr>
               ) : displayList.map(m => {
                 const [rbg,rtxt] = roleColor[m.memberType]||['rgba(255,255,255,.06)','#94a3b8']
                 return (
@@ -203,8 +203,8 @@ export default function Payments() {
                         </div>
                       </div>
                     </td>
-                    <td className="hide-mobile" style={{color:'var(--text-dim)',fontSize:13}}>{m.plan}</td>
-                    <td style={{color:'#C4F135',fontWeight:700,fontSize:13}}>₹{Number(m.planAmount)?.toLocaleString('en-IN')}</td>
+                    <td className="hide-mobile" style={{color:'#94a3b8',fontSize:13}}>{m.plan}</td>
+                    <td style={{color:'var(--secondary)',fontWeight:700,fontSize:13}}>₹{Number(m.planAmount)?.toLocaleString('en-IN')}</td>
                     <td>
                       <span className={`badge badge-${m.paymentStatus==='paid'?'paid':'overdue'}`}>
                         ● {m.paymentStatus==='paid'?'Paid':'Overdue'}

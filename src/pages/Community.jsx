@@ -98,7 +98,7 @@ function Comment({ comment, postId, onUpdate, depth = 0 }) {
     const reply = {
       id: Date.now().toString() + Math.random().toString(36).slice(2),
       text: replyText.trim(),
-      author: 'Gym Owner',
+      author: 'Gym Owner',  // replies from owner (Comment doesn't have gymProfile context)
       authorType: 'Owner',
       createdAt: new Date().toISOString(),
       reactions: {},
@@ -128,7 +128,7 @@ function Comment({ comment, postId, onUpdate, depth = 0 }) {
   return (
     <div style={{display:'flex',gap:9,paddingTop: depth>0?0:8}}>
       {/* Avatar */}
-      <div style={{width:depth>0?28:32,height:depth>0?28:32,borderRadius:'50%',background:'linear-gradient(135deg,var(--primary),var(--secondary))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:depth>0?11:13,color:'var(--text)',flexShrink:0,marginTop:2}}>
+      <div style={{width:depth>0?28:32,height:depth>0?28:32,borderRadius:'50%',background:'linear-gradient(135deg,var(--primary),var(--secondary))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:depth>0?11:13,color:'#fff',flexShrink:0,marginTop:2}}>
         {comment.author?.[0]?.toUpperCase()||'?'}
       </div>
       <div style={{flex:1,minWidth:0}}>
@@ -201,7 +201,7 @@ function Comment({ comment, postId, onUpdate, depth = 0 }) {
 }
 
 // ─── Post card ───────────────────────────────────────────────────────
-function PostCard({ post, onUpdate, onDelete, gymId }) {
+function PostCard({ post, onUpdate, onDelete, gymId, gymProfile }) {
   const [showReactionPicker, setShowReactionPicker] = useState(false)
   const [showComments, setShowComments] = useState(false)
   const [commentText, setCommentText] = useState('')
@@ -225,7 +225,7 @@ function PostCard({ post, onUpdate, onDelete, gymId }) {
     const c = {
       id: Date.now().toString() + Math.random().toString(36).slice(2),
       text: commentText.trim(),
-      author: 'Gym Owner',
+      author: gymProfile?.gymName || 'Gym Owner',
       authorType: 'Owner',
       createdAt: new Date().toISOString(),
       reactions: {},
@@ -255,7 +255,7 @@ function PostCard({ post, onUpdate, onDelete, gymId }) {
         {/* Header */}
         <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',marginBottom:12}}>
           <div style={{display:'flex',alignItems:'center',gap:11}}>
-            <div style={{width:42,height:42,borderRadius:'50%',background:'linear-gradient(135deg,var(--primary),var(--secondary))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:16,color:'var(--text)',flexShrink:0}}>
+            <div style={{width:42,height:42,borderRadius:'50%',background:'linear-gradient(135deg,var(--primary),var(--secondary))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:16,color:'#fff',flexShrink:0}}>
               {post.memberName?.[0]?.toUpperCase()||'?'}
             </div>
             <div>
@@ -328,7 +328,7 @@ function PostCard({ post, onUpdate, onDelete, gymId }) {
           <div style={{marginTop:14,paddingTop:14,borderTop:'1px solid var(--border)'}}>
             {/* Comment input */}
             <div style={{display:'flex',gap:9,marginBottom:14,alignItems:'flex-end'}}>
-              <div style={{width:32,height:32,borderRadius:'50%',background:'linear-gradient(135deg,var(--primary),var(--secondary))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:13,color:'var(--text)',flexShrink:0}}>
+              <div style={{width:32,height:32,borderRadius:'50%',background:'linear-gradient(135deg,var(--primary),var(--secondary))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:13,color:'#fff',flexShrink:0}}>
                 G
               </div>
               <div style={{flex:1,display:'flex',gap:7,alignItems:'flex-end'}}>
@@ -456,7 +456,7 @@ export default function Community({ gymProfile }) {
             </div>
           : <div style={{display:'flex',flexDirection:'column',gap:16}}>
               {filtered.map(p => (
-                <PostCard key={p.id} post={p} onUpdate={updatePost} onDelete={deletePost} gymId={gymId}/>
+                <PostCard key={p.id} post={p} onUpdate={updatePost} onDelete={deletePost} gymId={gymId} gymProfile={gymProfile}/>
               ))}
             </div>
         }

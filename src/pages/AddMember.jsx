@@ -8,12 +8,11 @@ const TYPES = ['Member','Trainer','Staff','Nutritionist']
 
 const inp = {
   width:'100%',padding:'11px 14px',borderRadius:10,
-  border:'1px solid var(--input-border)',
-  background:'var(--input-bg)',color:'var(--text)',fontSize:14,outline:'none',
+  border:'1px solid rgba(255,255,255,.08)',
+  background:'#0f172a',color:'#fff',fontSize:14,outline:'none',
   transition:'border-color .2s,box-shadow .2s',
   WebkitAppearance:'none',MozAppearance:'none',appearance:'none',
   fontFamily:'Plus Jakarta Sans,sans-serif',
-  WebkitTextFillColor:'var(--text)',
 }
 
 const Field = ({label,children,full}) => (
@@ -36,7 +35,7 @@ export default function AddMember() {
   const set = (k,v) => setForm(f=>({...f,[k]:v}))
 
   const focus = e => { e.target.style.borderColor='rgba(99,102,241,.45)'; e.target.style.boxShadow='0 0 0 3px rgba(99,102,241,.1)' }
-  const blur  = e => { e.target.style.borderColor=''; e.target.style.boxShadow='none' }
+  const blur  = e => { e.target.style.borderColor='rgba(255,255,255,.08)'; e.target.style.boxShadow='none' }
 
   const submit = async () => {
     if(!form.name||!form.phone||!form.planAmount) return setError('Name, phone and plan amount are required')
@@ -59,8 +58,8 @@ export default function AddMember() {
 
   const Section = ({title,color='#818cf8',icon,children}) => (
     <div style={{
-      background:'var(--card2)',
-      border:'1px solid var(--border)',borderRadius:20,padding:24,
+      background:'linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.015))',
+      border:'1px solid rgba(255,255,255,.07)',borderRadius:20,padding:24,
       position:'relative',overflow:'hidden',
     }}>
       <div style={{position:'absolute',top:0,left:0,right:0,height:2,background:`linear-gradient(90deg,${color},transparent)`}}/>
@@ -81,7 +80,7 @@ export default function AddMember() {
     <select value={value} onChange={onChange} onFocus={focus} onBlur={blur}
       style={{...inp,cursor:'pointer',backgroundImage:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`,
              backgroundRepeat:'no-repeat',backgroundPosition:'right 12px center',paddingRight:36}}>
-      {opts.map(o=><option key={o} value={o} style={{background:'var(--bg2)',color:'var(--text)'}}>{o}</option>)}
+      {opts.map(o=><option key={o} value={o} style={{background:'#0f172a',color:'#fff'}}>{o}</option>)}
     </select>
   )
 
@@ -89,7 +88,7 @@ export default function AddMember() {
     <div style={{minHeight:'100vh',animation:'fadeIn .45s cubic-bezier(.16,1,.3,1)'}}>
 
       {/* Header */}
-      <div style={{padding:'28px 32px 20px',borderBottom:'1px solid var(--border)'}}>
+      <div style={{padding:'28px 32px 20px',borderBottom:'1px solid rgba(255,255,255,.06)'}}>
         <button onClick={()=>navigate('/members')} className="btn-ghost" style={{marginBottom:16,padding:'7px 14px',fontSize:12}}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="15 18 9 12 15 6"/></svg>
           Back to Members

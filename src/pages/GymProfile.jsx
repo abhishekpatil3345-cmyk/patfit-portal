@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react'
-import { auth, db } from '../firebase'
-import { doc, setDoc } from 'firebase/firestore'
+import { auth } from '../firebase'
 
 const F = e => e.target.style.borderColor='rgba(99,102,241,.5)'
 const B = e => e.target.style.borderColor='var(--border)'
@@ -70,7 +69,6 @@ export default function GymProfile({gymProfile, onUpdate}) {
   const save = async () => {
     setSaving(true)
     const updated = {...form}
-    try { await setDoc(doc(db, 'gyms', auth.currentUser.uid), updated) } catch(e) { console.warn('Firestore save failed:', e) }
     localStorage.setItem(`gym_${auth.currentUser.uid}`, JSON.stringify(updated))
     onUpdate(updated); setEditing(false); setSaving(false)
   }
@@ -161,13 +159,13 @@ export default function GymProfile({gymProfile, onUpdate}) {
             {!editing && (
               <SectionCard title="Social Media" color="#F59E0B" icon="📲">
                 {[
-                  {label:'Instagram',val:p.instagram,icon:'📸'},
-                  {label:'Facebook',val:p.facebook,icon:'👥'},
-                  {label:'Twitter / X',val:p.twitter,icon:'🐦'},
-                  {label:'Website',val:p.website,icon:'🌐'},
+                  {label:'Instagram',val:p.instagram,icon:<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ig" x1="0" y1="24" x2="24" y2="0"><stop offset="0%" stopColor="#f09433"/><stop offset="25%" stopColor="#e6683c"/><stop offset="50%" stopColor="#dc2743"/><stop offset="75%" stopColor="#cc2366"/><stop offset="100%" stopColor="#bc1888"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="url(#ig)" strokeWidth="2"/><circle cx="12" cy="12" r="4" stroke="url(#ig)" strokeWidth="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="#dc2743"/></svg>},
+                  {label:'Facebook',val:p.facebook,icon:<svg width="16" height="16" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#1877F2"/><path d="M16 8h-2a1 1 0 0 0-1 1v2h3l-.5 3H13v7h-3v-7H8v-3h2V9a4 4 0 0 1 4-4h2v3z" fill="white"/></svg>},
+                  {label:'Twitter / X',val:p.twitter,icon:<svg width="16" height="16" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#000"/><path d="M17.75 4h-2.93l-3.26 4.45L8.24 4H3.5l5.93 8.13L3.5 20h2.93l3.56-4.86L13.76 20H18.5l-6.13-8.41L17.75 4zm-2.1 14-2.85-3.9-3.56 3.9H7.5l3.87-5.29L7.5 6h1.85l2.85 3.9 3.56-3.9H17.5l-3.87 5.29L17.5 18h-1.85z" fill="white"/></svg>},
+                  {label:'Website',val:p.website,icon:<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366F1" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>},
                 ].map(({label,val,icon})=>(
                   <div key={label} style={{display:'flex',alignItems:'center',gap:10,padding:'9px 0',borderBottom:'1px solid var(--border)'}}>
-                    <span style={{fontSize:14}}>{icon}</span>
+                    <span style={{display:'flex',alignItems:'center',flexShrink:0}}>{icon}</span>
                     <span style={{fontSize:12,color:'var(--text-dim)',minWidth:75}}>{label}</span>
                     {val
                       ? <span style={{marginLeft:'auto',fontSize:12,color:'var(--primary)',fontWeight:600,maxWidth:120,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{val}</span>
