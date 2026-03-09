@@ -21,6 +21,32 @@ const inp = {
 }
 const lbl = {display:'block',fontSize:11,color:'#94a3b8',marginBottom:6,letterSpacing:.8,textTransform:'uppercase',fontWeight:600}
 
+// MUST be outside the component to prevent input unmount on re-render
+function FocusInput({label,placeholder,value,onChange,type='text',fullWidth}) {
+  return (
+    <div style={fullWidth?{gridColumn:'1/-1'}:{}}>
+      <label style={lbl}>{label}</label>
+      <input style={inp} type={type} placeholder={placeholder||''} value={value} onChange={onChange}
+        onFocus={e=>e.target.style.borderColor='rgba(99,102,241,.5)'}
+        onBlur={e=>e.target.style.borderColor='rgba(255,255,255,.1)'}
+      />
+    </div>
+  )
+}
+function FocusSelect({label,value,onChange,opts,fullWidth}) {
+  return (
+    <div style={fullWidth?{gridColumn:'1/-1'}:{}}>
+      <label style={lbl}>{label}</label>
+      <select style={{...inp,cursor:'pointer'}} value={value} onChange={onChange}
+        onFocus={e=>e.target.style.borderColor='rgba(99,102,241,.5)'}
+        onBlur={e=>e.target.style.borderColor='rgba(255,255,255,.1)'}
+      >
+        {opts.map(o=><option key={o} value={o}>{o}</option>)}
+      </select>
+    </div>
+  )
+}
+
 export default function GymSetup({onComplete}) {
   const [step, setStep] = useState(0)
   const [data, setData] = useState({
@@ -43,27 +69,6 @@ export default function GymSetup({onComplete}) {
     if(step===2) return data.ownerName
     return true
   }
-
-  const FocusInput = ({label,placeholder,value,onChange,type='text',fullWidth}) => (
-    <div style={fullWidth?{gridColumn:'1/-1'}:{}}>
-      <label style={lbl}>{label}</label>
-      <input style={inp} type={type} placeholder={placeholder} value={value} onChange={onChange}
-        onFocus={e=>e.target.style.borderColor='rgba(99,102,241,.5)'}
-        onBlur={e=>e.target.style.borderColor='rgba(255,255,255,.1)'}
-      />
-    </div>
-  )
-  const FocusSelect = ({label,value,onChange,opts,fullWidth}) => (
-    <div style={fullWidth?{gridColumn:'1/-1'}:{}}>
-      <label style={lbl}>{label}</label>
-      <select style={{...inp,cursor:'pointer'}} value={value} onChange={onChange}
-        onFocus={e=>e.target.style.borderColor='rgba(99,102,241,.5)'}
-        onBlur={e=>e.target.style.borderColor='rgba(255,255,255,.1)'}
-      >
-        {opts.map(o=><option key={o} value={o}>{o}</option>)}
-      </select>
-    </div>
-  )
 
   const stepContent = [
     /* STEP 0 — Gym Info */
