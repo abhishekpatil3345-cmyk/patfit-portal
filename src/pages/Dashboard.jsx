@@ -2,16 +2,7 @@ import { useState, useEffect } from 'react'
 import { collection, query, where, onSnapshot } from 'firebase/firestore'
 import { db, auth } from '../firebase'
 import { useNavigate } from 'react-router-dom'
-
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
-
-const getDate = (createdAt) => {
-  if (!createdAt) return null
-  if (createdAt?.seconds) return new Date(createdAt.seconds * 1000)
-  if (typeof createdAt === 'string') return new Date(createdAt)
-  if (createdAt?.toDate) return createdAt.toDate()
-  return null
-}
+import { MONTHS, getDate, daysUntilExpiry, isExpiringSoon, isExpired, formatDate, formatCurrency, PLAN_MAP } from '../utils/helpers'
 
 const calcRevenue = (members) =>
   members.filter(m => m.paymentStatus === 'paid')
@@ -37,7 +28,7 @@ function RevenueChart({ members }) {
         <div>
           <div style={{fontSize:10,color:'var(--text-muted)',letterSpacing:1.2,textTransform:'uppercase',fontWeight:700,marginBottom:5}}>Monthly Revenue</div>
           <div style={{fontSize:26,fontWeight:800,color:'var(--text)'}}>
-            ₹{totalYear.toLocaleString('en-IN')}
+            {formatCurrency(totalYear)}
           </div>
           <div style={{fontSize:11,color:'#10B981',marginTop:3,display:'flex',alignItems:'center',gap:4,fontWeight:600}}>
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><polyline points="18 15 12 9 6 15"/></svg>
@@ -58,9 +49,6 @@ function RevenueChart({ members }) {
           ))}
         </div>
         <div style={{flex:1,position:'relative'}}>
-          {[0,50,100].map((pct,i) => (
-            <div key={i} style={{position:'absolute',left:0,right:0,bottom:`${pct/130*110+20}px`,height:1,background:'var(--border)',pointerEvents:'none'}}/>
-          ))}
           <div style={{display:'flex',alignItems:'flex-end',gap:4,height:130}}>
             {bars.map((b,i) => {
               const h = max > 0 ? Math.max((b.value / max) * 100, b.value > 0 ? 10 : 3) : 3
@@ -78,8 +66,7 @@ function RevenueChart({ members }) {
                     transition:'all .25s',
                     background: isCur ? 'linear-gradient(to top,#6366F1,#06B6D4)' : b.value > 0 ? 'rgba(99,102,241,.45)' : 'var(--border)',
                     opacity: hovered === i || hovered === null ? 1 : .5,
-                    boxShadow: isCur ? '0 0 16px rgba(99,102,241,.4)' : hovered===i?'0 0 10px rgba(99,102,241,.25)':'none',
-                    transform: hovered===i?'scaleX(1.1)':'scaleX(1)',
+                    boxShadow: isCur ? '0 0 16px rgba(99,102,241,.4)' : 'none',
                   }}/>
                   <div style={{fontSize:9,color:isCur?'#06B6D4':'#334155',fontWeight:isCur?700:400}}>{b.month}</div>
                 </div>
@@ -92,65 +79,11 @@ function RevenueChart({ members }) {
   )
 }
 
-function RetentionChart({ members }) {
-  const now = new Date()
-  const months = MONTHS.slice(0, now.getMonth() + 1)
-  const data = months.map((m, i) => {
-    const added = members.filter(mb => {
-      const d = getDate(mb.createdAt)
-      return d && d.getFullYear() === now.getFullYear() && d.getMonth() === i
-    }).length
-    const left = members.filter(mb => {
-      if (mb.status !== 'left') return false
-      const d = getDate(mb.leftAt)
-      return d ? (d.getFullYear() === now.getFullYear() && d.getMonth() === i)
-               : (mb.leftMonth === i && mb.leftYear === now.getFullYear())
-    }).length
-    return { month: m, added, left }
-  })
-  const maxVal = Math.max(...data.flatMap(d => [d.added, d.left]), 1)
-
-  return (
-    <div style={{background:'var(--card2)',border:'1px solid var(--border)',borderRadius:20,padding:24,height:'100%',position:'relative',overflow:'hidden'}}>
-      <div style={{position:'absolute',top:0,left:0,right:0,height:2,background:'linear-gradient(90deg,#10B981,transparent)'}}/>
-      <div style={{marginBottom:16}}>
-        <div style={{fontSize:10,color:'var(--text-muted)',letterSpacing:1.2,textTransform:'uppercase',fontWeight:700,marginBottom:10}}>Member Flow</div>
-        <div style={{display:'flex',gap:14}}>
-          <span style={{fontSize:12,display:'flex',alignItems:'center',gap:5,fontWeight:600,color:'var(--text-dim)'}}>
-            <span style={{width:8,height:8,borderRadius:2,background:'linear-gradient(135deg,#10B981,#34d399)',display:'inline-block'}}/>Joined
-          </span>
-          <span style={{fontSize:12,display:'flex',alignItems:'center',gap:5,fontWeight:600,color:'var(--text-dim)'}}>
-            <span style={{width:8,height:8,borderRadius:2,background:'linear-gradient(135deg,#F43F5E,#fb7185)',display:'inline-block'}}/>Left
-          </span>
-        </div>
-      </div>
-      {data.length === 0 ? (
-        <div style={{height:100,display:'flex',alignItems:'center',justifyContent:'center',color:'var(--text-muted)',fontSize:13}}>No data yet</div>
-      ) : (
-        <>
-          <div style={{display:'flex',alignItems:'flex-end',gap:6,height:90,paddingBottom:4}}>
-            {data.map((d, i) => (
-              <div key={i} style={{flex:1,display:'flex',alignItems:'flex-end',gap:2,height:'100%'}}>
-                <div style={{flex:1,height:`${Math.max((d.added/maxVal)*100,d.added>0?10:3)}%`,background:'linear-gradient(to top,#10B981,#34d399)',borderRadius:'3px 3px 1px 1px',opacity:.85,minHeight:2,transition:'height .3s'}}/>
-                <div style={{flex:1,height:`${Math.max((d.left/maxVal)*100,d.left>0?10:3)}%`,background:'linear-gradient(to top,#F43F5E,#fb7185)',borderRadius:'3px 3px 1px 1px',opacity:.85,minHeight:2,transition:'height .3s'}}/>
-              </div>
-            ))}
-          </div>
-          <div style={{display:'flex',gap:6,marginTop:6}}>
-            {data.map((d, i) => <div key={i} style={{flex:1,fontSize:9,color:'var(--text-muted)',textAlign:'center'}}>{d.month}</div>)}
-          </div>
-        </>
-      )}
-    </div>
-  )
-}
-
-// Sparkline SVG matching patfit.in website stat cards
 const Sparkline = ({data, color}) => {
   const max = Math.max(...data, 1)
   const pts = data.map((v,i) => `${(i/(data.length-1))*100},${35-(v/max)*30}`).join(' ')
   return (
-    <svg width="100%" height="38" viewBox={`0 0 100 38`} preserveAspectRatio="none" style={{display:'block',marginTop:10}}>
+    <svg width="100%" height="38" viewBox="0 0 100 38" preserveAspectRatio="none" style={{display:'block',marginTop:10}}>
       <defs>
         <linearGradient id={`sg_${color.replace('#','')}`} x1="0" y1="0" x2="100%" y2="0">
           <stop stopColor={color} stopOpacity=".9"/>
@@ -184,12 +117,8 @@ const StatCard = ({label, value, sub, color, icon, trend, sparkData}) => (
   </div>
 )
 
-const roleColor = {'Member':'#818cf8','Trainer':'#06B6D4','Staff':'#fbbf24','Nutritionist':'#10B981'}
-const roleBg = {'Member':'rgba(99,102,241,.12)','Trainer':'rgba(6,182,212,.12)','Staff':'rgba(245,158,11,.12)','Nutritionist':'rgba(16,185,129,.12)'}
-
 export default function Dashboard({gymProfile}) {
   const [members, setMembers] = useState([])
-  const [communityPosts, setCommunityPosts] = useState([])
   const navigate = useNavigate()
   const now = new Date()
 
@@ -198,27 +127,21 @@ export default function Dashboard({gymProfile}) {
     return onSnapshot(q, snap => setMembers(snap.docs.map(d=>({id:d.id,...d.data()}))))
   }, [])
 
-  useEffect(() => {
-    const posts = JSON.parse(localStorage.getItem(`community_${auth.currentUser.uid}`) || '[]')
-    setCommunityPosts(posts.slice(0, 3))
-  }, [])
-
   const active = members.filter(m => m.status !== 'left')
   const left = members.filter(m => m.status === 'left')
   const paused = members.filter(m => m.status === 'paused')
   const paid = active.filter(m => m.paymentStatus === 'paid')
   const overdue = active.filter(m => m.paymentStatus === 'overdue')
 
+  // Expiry alerts — members expiring within 14 days
+  const expiringSoon = active.filter(m => isExpiringSoon(m.joinDate, m.planType, 14))
+  const alreadyExpired = active.filter(m => isExpired(m.joinDate, m.planType))
+
   const thisMonth = (list) => list.filter(m => {
     const d = getDate(m.createdAt)
     return d && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()
   })
   const addedThisMonth = thisMonth(members).length
-  const leftThisMonth = left.filter(m => {
-    const d = getDate(m.leftAt)
-    return d ? (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear())
-             : (m.leftMonth === now.getMonth() && m.leftYear === now.getFullYear())
-  }).length
 
   const revenue = calcRevenue(active)
   const overdueAmt = overdue.reduce((s, m) => s + (Number(m.planAmount) || 0), 0)
@@ -232,10 +155,9 @@ export default function Dashboard({gymProfile}) {
   return (
     <div style={{minHeight:'100vh',animation:'fadeIn .45s cubic-bezier(.16,1,.3,1)'}}>
 
-      {/* ── Header ── */}
+      {/* Header */}
       <div style={{padding:'28px 32px 24px',borderBottom:'1px solid var(--border)',position:'relative',overflow:'hidden'}}>
         <div style={{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(99,102,241,.05),transparent)',pointerEvents:'none'}}/>
-        <div style={{position:'absolute',top:-50,right:-50,width:200,height:200,borderRadius:'50%',background:'radial-gradient(circle,rgba(6,182,212,.06),transparent 70%)',pointerEvents:'none'}}/>
         <div style={{position:'relative'}}>
           <div style={{fontSize:10,color:'#06B6D4',fontWeight:700,marginBottom:6,letterSpacing:2,textTransform:'uppercase',display:'flex',alignItems:'center',gap:7}}>
             <div style={{width:5,height:5,borderRadius:'50%',background:'#06B6D4',boxShadow:'0 0 8px rgba(6,182,212,.7)',animation:'pulse 2s ease infinite'}}/>
@@ -253,7 +175,68 @@ export default function Dashboard({gymProfile}) {
 
       <div style={{padding:'24px 32px'}}>
 
-        {/* ── Gym hero card ── */}
+        {/* EXPIRY NOTIFICATION ALERTS */}
+        {(expiringSoon.length > 0 || alreadyExpired.length > 0) && (
+          <div style={{
+            background:'linear-gradient(135deg,rgba(245,158,11,.08),rgba(244,63,94,.05))',
+            border:'1px solid rgba(245,158,11,.25)',borderRadius:20,
+            padding:'18px 22px',marginBottom:22,position:'relative',overflow:'hidden',
+          }}>
+            <div style={{position:'absolute',top:0,left:0,right:0,height:2,background:'linear-gradient(90deg,#F59E0B,#F43F5E,transparent)'}}/>
+            <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:14}}>
+              <div style={{width:32,height:32,borderRadius:10,background:'rgba(245,158,11,.15)',border:'1px solid rgba(245,158,11,.3)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:16,flexShrink:0}}>⚠️</div>
+              <div>
+                <div style={{fontWeight:700,fontSize:14,color:'var(--text)'}}>
+                  Plan Expiry Alerts
+                </div>
+                <div style={{fontSize:12,color:'var(--text-dim)',marginTop:2}}>
+                  {expiringSoon.length} expiring soon · {alreadyExpired.length} already expired
+                </div>
+              </div>
+            </div>
+
+            <div style={{display:'flex',flexDirection:'column',gap:8}}>
+              {alreadyExpired.slice(0,5).map(m => {
+                const days = daysUntilExpiry(m.joinDate, m.planType)
+                return (
+                  <div key={m.id} onClick={()=>navigate(`/members/${m.id}`)}
+                    style={{display:'flex',alignItems:'center',gap:10,padding:'10px 14px',borderRadius:12,background:'rgba(244,63,94,.06)',border:'1px solid rgba(244,63,94,.15)',cursor:'pointer',transition:'all .15s'}}
+                    onMouseEnter={e=>e.currentTarget.style.borderColor='rgba(244,63,94,.35)'}
+                    onMouseLeave={e=>e.currentTarget.style.borderColor='rgba(244,63,94,.15)'}>
+                    <div style={{width:30,height:30,borderRadius:8,background:'linear-gradient(135deg,#F43F5E,#fb7185)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:11,color:'#fff',flexShrink:0}}>
+                      {m.name?.[0]?.toUpperCase()}
+                    </div>
+                    <div style={{flex:1}}>
+                      <div style={{fontWeight:600,fontSize:13}}>{m.name}</div>
+                      <div style={{fontSize:11,color:'var(--text-dim)'}}>{PLAN_MAP[m.planType]?.label || m.plan} · {formatCurrency(m.planAmount)}</div>
+                    </div>
+                    <span className="badge badge-expired">Expired {Math.abs(days)}d ago</span>
+                  </div>
+                )
+              })}
+              {expiringSoon.slice(0,5).map(m => {
+                const days = daysUntilExpiry(m.joinDate, m.planType)
+                return (
+                  <div key={m.id} onClick={()=>navigate(`/members/${m.id}`)}
+                    style={{display:'flex',alignItems:'center',gap:10,padding:'10px 14px',borderRadius:12,background:'rgba(245,158,11,.06)',border:'1px solid rgba(245,158,11,.15)',cursor:'pointer',transition:'all .15s'}}
+                    onMouseEnter={e=>e.currentTarget.style.borderColor='rgba(245,158,11,.35)'}
+                    onMouseLeave={e=>e.currentTarget.style.borderColor='rgba(245,158,11,.15)'}>
+                    <div style={{width:30,height:30,borderRadius:8,background:'linear-gradient(135deg,#F59E0B,#fbbf24)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:11,color:'#fff',flexShrink:0}}>
+                      {m.name?.[0]?.toUpperCase()}
+                    </div>
+                    <div style={{flex:1}}>
+                      <div style={{fontWeight:600,fontSize:13}}>{m.name}</div>
+                      <div style={{fontSize:11,color:'var(--text-dim)'}}>{PLAN_MAP[m.planType]?.label || m.plan} · {formatCurrency(m.planAmount)}</div>
+                    </div>
+                    <span className="badge badge-expiring">Expiring in {days}d</span>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Gym hero card */}
         <div style={{
           background:'linear-gradient(135deg,rgba(99,102,241,.08),rgba(6,182,212,.04))',
           border:'1px solid rgba(99,102,241,.18)',borderRadius:20,
@@ -261,34 +244,27 @@ export default function Dashboard({gymProfile}) {
           display:'flex',alignItems:'center',gap:16,flexWrap:'wrap',
           position:'relative',overflow:'hidden',
         }}>
-          <div style={{position:'absolute',top:-30,right:-30,width:120,height:120,borderRadius:'50%',background:'radial-gradient(circle,rgba(99,102,241,.1),transparent 70%)',pointerEvents:'none'}}/>
-          <div style={{position:'absolute',bottom:-20,left:'30%',width:80,height:80,borderRadius:'50%',background:'radial-gradient(circle,rgba(6,182,212,.07),transparent 70%)',pointerEvents:'none'}}/>
-
           {gymProfile?.profilePic
             ? <img src={gymProfile.profilePic} alt="" style={{width:52,height:52,borderRadius:14,objectFit:'cover',flexShrink:0,border:'1px solid var(--border)'}}/>
             : <div style={{width:52,height:52,borderRadius:14,background:'linear-gradient(135deg,#6366F1,#4f46e5)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:24,flexShrink:0,boxShadow:'0 8px 20px rgba(99,102,241,.3)'}}>🏋️</div>
           }
-          <div style={{flex:1,minWidth:0,position:'relative'}}>
+          <div style={{flex:1,minWidth:0}}>
             <div style={{fontWeight:800,fontSize:17}}>{gymProfile?.gymName||'Your Gym'}</div>
             <div style={{fontSize:12,color:'var(--text-dim)',marginTop:2,display:'flex',gap:14,flexWrap:'wrap'}}>
-              {gymProfile?.city && <span style={{display:'flex',alignItems:'center',gap:4}}>📍 {gymProfile.city}</span>}
-              {gymProfile?.openTime && <span style={{display:'flex',alignItems:'center',gap:4}}>⏰ {gymProfile.openTime}–{gymProfile.closeTime}</span>}
+              {gymProfile?.city && <span>📍 {gymProfile.city}</span>}
+              {gymProfile?.openTime && <span>⏰ {gymProfile.openTime}–{gymProfile.closeTime}</span>}
             </div>
           </div>
 
-          {/* Member counts */}
           <div className="stat-cards-row" style={{display:'flex',gap:10,alignItems:'center',flexWrap:'wrap'}}>
             {[
               {n:active.length, label:'ACTIVE', color:'#06B6D4', bg:'rgba(6,182,212,.08)', border:'rgba(6,182,212,.2)'},
               {n:addedThisMonth, label:'JOINED', color:'#10B981', bg:'rgba(16,185,129,.08)', border:'rgba(16,185,129,.2)', arrow:'up'},
-              {n:leftThisMonth, label:'LEFT', color:'#F43F5E', bg:'rgba(244,63,94,.08)', border:'rgba(244,63,94,.2)', arrow:'down'},
-              ...(paused.length>0 ? [{n:paused.length, label:'PAUSED', color:'#F59E0B', bg:'rgba(245,158,11,.08)', border:'rgba(245,158,11,.2)'}] : []),
+              {n:expiringSoon.length + alreadyExpired.length, label:'EXPIRING', color:'#F59E0B', bg:'rgba(245,158,11,.08)', border:'rgba(245,158,11,.2)'},
             ].map((s,i)=>(
-              <div key={i} style={{textAlign:'center',padding:'10px 16px',background:s.bg,border:`1px solid ${s.border}`,borderRadius:12,transition:'transform .2s'}}>
+              <div key={i} style={{textAlign:'center',padding:'10px 16px',background:s.bg,border:`1px solid ${s.border}`,borderRadius:12}}>
                 <div style={{display:'flex',alignItems:'center',gap:4,justifyContent:'center'}}>
                   <span style={{fontSize:22,fontWeight:800,color:s.color}}>{s.n}</span>
-                  {s.arrow==='up'&&<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={s.color} strokeWidth="3" strokeLinecap="round"><polyline points="18 15 12 9 6 15"/></svg>}
-                  {s.arrow==='down'&&<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={s.color} strokeWidth="3" strokeLinecap="round"><polyline points="6 9 12 15 18 9"/></svg>}
                 </div>
                 <div style={{fontSize:9,color:'var(--text-muted)',fontWeight:700,marginTop:1,letterSpacing:.5}}>{s.label}</div>
               </div>
@@ -296,11 +272,11 @@ export default function Dashboard({gymProfile}) {
           </div>
         </div>
 
-        {/* ── 3 Stat Cards ── */}
+        {/* 3 Stat Cards */}
         <div className="stat-cards-row stagger" style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:14,marginBottom:20}}>
           <StatCard
             label="Collected · Active Members"
-            value={`₹${revenue.toLocaleString('en-IN')}`}
+            value={formatCurrency(revenue)}
             sub={`${paid.length} paid members`}
             color="#10B981"
             trend="up"
@@ -309,7 +285,7 @@ export default function Dashboard({gymProfile}) {
           />
           <StatCard
             label="Overdue Amount"
-            value={`₹${overdueAmt.toLocaleString('en-IN')}`}
+            value={formatCurrency(overdueAmt)}
             sub={`${overdue.length} members unpaid`}
             color="#F43F5E"
             trend={overdue.length > 0 ? "down" : undefined}
@@ -326,18 +302,12 @@ export default function Dashboard({gymProfile}) {
           />
         </div>
 
-        {/* ── Charts row ── */}
+        {/* Charts row */}
         <div className="page-grid-2" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16,marginBottom:16}}>
           <RevenueChart members={active}/>
-          <RetentionChart members={members}/>
-        </div>
-
-        {/* ── Bottom row ── */}
-        <div className="page-grid-2" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16,marginBottom:16}}>
 
           {/* Recent Members */}
           <div style={{background:'var(--card2)',border:'1px solid var(--border)',borderRadius:20,padding:22,position:'relative',overflow:'hidden'}}>
-            <div style={{position:'absolute',top:0,left:0,right:0,height:1,background:'linear-gradient(90deg,transparent,rgba(99,102,241,.3),transparent)'}}/>
             <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}}>
               <div style={{fontWeight:700,fontSize:14,display:'flex',alignItems:'center',gap:8}}>
                 <div style={{width:28,height:28,borderRadius:8,background:'linear-gradient(135deg,rgba(99,102,241,.2),rgba(6,182,212,.1))',display:'flex',alignItems:'center',justifyContent:'center'}}>
@@ -345,111 +315,64 @@ export default function Dashboard({gymProfile}) {
                 </div>
                 Recent Members
               </div>
-              <button onClick={()=>navigate('/members')} style={{background:'none',border:'none',color:'#6366F1',fontSize:12,cursor:'pointer',fontWeight:700,display:'flex',alignItems:'center',gap:3,transition:'gap .2s'}}
-                onMouseEnter={e=>e.currentTarget.style.gap='6px'} onMouseLeave={e=>e.currentTarget.style.gap='3px'}>
+              <button onClick={()=>navigate('/members')} style={{background:'none',border:'none',color:'#6366F1',fontSize:12,cursor:'pointer',fontWeight:700,display:'flex',alignItems:'center',gap:3}}>
                 View all <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
             </div>
             {recent.length===0
-              ? <div style={{textAlign:'center',padding:'24px 0',color:'var(--text-muted)'}}>
-                  <div style={{fontSize:28,marginBottom:8}}>👥</div>
-                  <div style={{fontSize:13}}>No members yet</div>
-                </div>
-              : recent.map((m,idx)=>(
+              ? <div style={{textAlign:'center',padding:'24px 0',color:'var(--text-muted)'}}><div style={{fontSize:28,marginBottom:8}}>👥</div><div style={{fontSize:13}}>No members yet</div></div>
+              : recent.map(m=>(
               <div key={m.id} onClick={()=>navigate(`/members/${m.id}`)}
-                style={{display:'flex',alignItems:'center',gap:10,padding:'10px 0',borderBottom:'1px solid var(--border)',cursor:'pointer',transition:'all .2s',borderRadius:0}}
-                onMouseEnter={e=>{e.currentTarget.style.paddingLeft='6px';e.currentTarget.style.opacity='.85'}}
-                onMouseLeave={e=>{e.currentTarget.style.paddingLeft='0';e.currentTarget.style.opacity='1'}}>
-                <div style={{width:34,height:34,borderRadius:10,background:'linear-gradient(135deg,#6366F1,#06B6D4)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:12,color:'#fff',flexShrink:0,boxShadow:'0 4px 10px rgba(99,102,241,.25)'}}>
+                style={{display:'flex',alignItems:'center',gap:10,padding:'10px 0',borderBottom:'1px solid var(--border)',cursor:'pointer',transition:'all .2s'}}
+                onMouseEnter={e=>e.currentTarget.style.paddingLeft='6px'}
+                onMouseLeave={e=>e.currentTarget.style.paddingLeft='0'}>
+                <div style={{width:34,height:34,borderRadius:10,background:'linear-gradient(135deg,#6366F1,#06B6D4)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:12,color:'#fff',flexShrink:0}}>
                   {m.name?.[0]?.toUpperCase()}
                 </div>
                 <div style={{flex:1,minWidth:0}}>
                   <div style={{fontWeight:600,fontSize:13,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{m.name}</div>
-                  <div style={{marginTop:2}}>
-                    <span style={{padding:'1px 7px',borderRadius:20,fontSize:10,fontWeight:700,background:roleBg[m.memberType]||'rgba(99,102,241,.08)',color:roleColor[m.memberType]||'var(--text-dim)'}}>{m.memberType||'Member'}</span>
-                  </div>
+                  <div style={{fontSize:11,color:'var(--text-dim)',marginTop:1}}>{PLAN_MAP[m.planType]?.label || m.plan || 'Member'}</div>
                 </div>
                 <span className={`badge badge-${m.paymentStatus==='paid'?'paid':'overdue'}`}>
-                  {m.paymentStatus==='paid'?'●  Paid':'●  Due'}
+                  {m.paymentStatus==='paid'?'● Paid':'● Due'}
                 </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Community preview */}
-          <div style={{background:'var(--card2)',border:'1px solid var(--border)',borderRadius:20,padding:22,position:'relative',overflow:'hidden'}}>
-            <div style={{position:'absolute',top:0,left:0,right:0,height:1,background:'linear-gradient(90deg,transparent,rgba(6,182,212,.3),transparent)'}}/>
-            <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}}>
-              <div style={{fontWeight:700,fontSize:14,display:'flex',alignItems:'center',gap:8}}>
-                <div style={{width:28,height:28,borderRadius:8,background:'linear-gradient(135deg,rgba(6,182,212,.2),rgba(99,102,241,.1))',display:'flex',alignItems:'center',justifyContent:'center'}}>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" strokeWidth="2" strokeLinecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </div>
-                Community Feed
-              </div>
-              <button onClick={()=>navigate('/community')} style={{background:'none',border:'none',color:'#06B6D4',fontSize:12,cursor:'pointer',fontWeight:700,display:'flex',alignItems:'center',gap:3,transition:'gap .2s'}}
-                onMouseEnter={e=>e.currentTarget.style.gap='6px'} onMouseLeave={e=>e.currentTarget.style.gap='3px'}>
-                View all <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-            </div>
-            {communityPosts.length === 0
-              ? <div style={{textAlign:'center',padding:'24px 0',color:'var(--text-muted)'}}>
-                  <div style={{fontSize:28,marginBottom:8}}>💬</div>
-                  <div style={{fontSize:13}}>No posts yet</div>
-                  <div style={{fontSize:11,marginTop:4,color:'var(--text-muted)'}}>Members will post here from the app</div>
-                </div>
-              : communityPosts.map(p=>(
-              <div key={p.id} style={{padding:'10px 0',borderBottom:'1px solid var(--border)'}}>
-                <div style={{display:'flex',gap:10,alignItems:'flex-start'}}>
-                  <div style={{width:30,height:30,borderRadius:9,background:'linear-gradient(135deg,#6366F1,#06B6D4)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,flexShrink:0}}>
-                    {p.memberName?.[0]?.toUpperCase()||'?'}
-                  </div>
-                  <div style={{flex:1}}>
-                    <div style={{fontSize:12,fontWeight:700}}>{p.memberName}</div>
-                    <div style={{fontSize:12,color:'var(--text-dim)',marginTop:2,lineHeight:1.5}}>{p.text}</div>
-                  </div>
-                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* ── Quick Actions ── */}
+        {/* Quick Actions */}
         <div style={{background:'var(--card2)',border:'1px solid var(--border)',borderRadius:20,padding:22,position:'relative',overflow:'hidden'}}>
-          <div style={{position:'absolute',top:0,left:0,right:0,height:1,background:'linear-gradient(90deg,transparent,rgba(196,241,53,.2),transparent)'}}/>
           <div style={{fontSize:10,fontWeight:700,color:'var(--text-muted)',letterSpacing:1.5,textTransform:'uppercase',marginBottom:14}}>Quick Actions</div>
           <div className="action-btns-row" style={{display:'flex',gap:10,flexWrap:'wrap'}}>
             {[
               {label:'Add Member',emoji:'👤',action:()=>navigate('/members/add'),color:'#6366F1',glow:'rgba(99,102,241,.18)'},
-              {label:'Announce',emoji:'📢',action:()=>navigate('/announcements'),color:'#818cf8',glow:'rgba(129,140,248,.15)'},
-              {label:'Community',emoji:'💬',action:()=>navigate('/community'),color:'#06B6D4',glow:'rgba(6,182,212,.15)'},
               {label:'Payments',emoji:'💳',action:()=>navigate('/payments'),color:'#10B981',glow:'rgba(16,185,129,.15)'},
-              {label:'Gym Profile',emoji:'🏋️',action:()=>navigate('/profile'),color:'#F59E0B',glow:'rgba(245,158,11,.15)'},
+              {label:'Business',emoji:'📊',action:()=>navigate('/business'),color:'#F59E0B',glow:'rgba(245,158,11,.15)'},
+              {label:'Announce',emoji:'📢',action:()=>navigate('/announcements'),color:'#818cf8',glow:'rgba(129,140,248,.15)'},
+              {label:'Gym Profile',emoji:'🏋️',action:()=>navigate('/profile'),color:'#06B6D4',glow:'rgba(6,182,212,.15)'},
             ].map((a,i)=>(
               <button key={i} onClick={a.action} style={{
                 flex:1,minWidth:90,padding:'16px 10px',borderRadius:14,
-                border:`1px solid var(--border)`,
-                background:'var(--card)',
+                border:'1px solid var(--border)',background:'var(--card)',
                 color:'var(--text-dim)',fontWeight:600,cursor:'pointer',fontSize:13,
                 display:'flex',flexDirection:'column',alignItems:'center',gap:8,
                 transition:'all .25s cubic-bezier(.16,1,.3,1)',
                 fontFamily:'Plus Jakarta Sans,sans-serif',
-                position:'relative',overflow:'hidden',
               }}
               onMouseEnter={e=>{
                 e.currentTarget.style.transform='translateY(-4px)'
                 e.currentTarget.style.borderColor=a.color+'55'
                 e.currentTarget.style.background=a.glow
-                e.currentTarget.style.boxShadow=`0 8px 24px ${a.glow}`
                 e.currentTarget.style.color=a.color
               }}
               onMouseLeave={e=>{
                 e.currentTarget.style.transform='none'
                 e.currentTarget.style.borderColor='var(--border)'
                 e.currentTarget.style.background='var(--card)'
-                e.currentTarget.style.boxShadow='none'
                 e.currentTarget.style.color='var(--text-dim)'
               }}>
-                <span style={{fontSize:22,filter:`drop-shadow(0 2px 6px ${a.glow})`}}>{a.emoji}</span>
+                <span style={{fontSize:22}}>{a.emoji}</span>
                 <span style={{fontSize:12}}>{a.label}</span>
               </button>
             ))}

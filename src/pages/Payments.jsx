@@ -1,23 +1,8 @@
 import { useState, useEffect } from 'react'
 import { collection, query, where, onSnapshot, updateDoc, doc } from 'firebase/firestore'
 import { db, auth } from '../firebase'
-
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
-
-const getDate = (createdAt) => {
-  if (!createdAt) return null
-  if (createdAt?.seconds) return new Date(createdAt.seconds * 1000)
-  if (typeof createdAt === 'string') return new Date(createdAt)
-  if (createdAt?.toDate) return createdAt.toDate()
-  return null
-}
-
-const roleColor = {
-  'Member':['rgba(99,102,241,.12)','#818cf8'],
-  'Trainer':['rgba(6,182,212,.12)','#06B6D4'],
-  'Staff':['rgba(245,158,11,.12)','#fbbf24'],
-  'Nutritionist':['rgba(16,185,129,.12)','#10B981'],
-}
+import { useNavigate } from 'react-router-dom'
+import { MONTHS, getDate, PLAN_MAP, formatCurrency } from '../utils/helpers'
 
 export default function Payments() {
   const [members, setMembers] = useState([])
@@ -25,6 +10,7 @@ export default function Payments() {
   const [subTab, setSubTab] = useState('all')
   const [hovered, setHovered] = useState(null)
   const [toggling, setToggling] = useState(null)
+  const navigate = useNavigate()
   const now = new Date()
 
   useEffect(() => {
@@ -32,6 +18,7 @@ export default function Payments() {
     return onSnapshot(q, snap => setMembers(snap.docs.map(d=>({id:d.id,...d.data()}))))
   }, [])
 
+  // EXCLUDE exited members completely from payments
   const active = members.filter(m => m.status !== 'left')
   const paid = active.filter(m => m.paymentStatus === 'paid')
   const overdue = active.filter(m => m.paymentStatus === 'overdue')
@@ -63,7 +50,8 @@ export default function Payments() {
     return periodFilter(base)
   })()
 
-  const togglePayment = async (m) => {
+  const togglePayment = async (e, m) => {
+    e.stopPropagation()
     setToggling(m.id)
     try {
       await updateDoc(doc(db,'members',m.id), {
@@ -87,7 +75,7 @@ export default function Payments() {
               <span style={{color:'var(--text)'}}>Payment </span>
               <span style={{background:'linear-gradient(135deg,#10B981,#06B6D4)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>Tracker</span>
             </h1>
-            <p className="page-subtitle" style={{marginTop:4}}>Track collections, overdue, and revenue trends</p>
+            <p className="page-subtitle" style={{marginTop:4}}>Track collections, overdue, and revenue trends · Exited members are excluded</p>
           </div>
           <div style={{display:'flex',gap:0,background:'var(--card2)',borderRadius:10,border:'1px solid var(--border)',overflow:'hidden'}}>
             {['monthly','quarterly','yearly'].map(p=>(
@@ -107,9 +95,9 @@ export default function Payments() {
         {/* Stat cards */}
         <div className="stat-cards-row stagger" style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:14,marginBottom:22}}>
           {[
-            {label:'Total Collected',value:`₹${revenue.toLocaleString('en-IN')}`,sub:`↑ ${paid.length} paid members`,color:'#10B981',
+            {label:'Total Collected',value:formatCurrency(revenue),sub:`↑ ${paid.length} paid members`,color:'#10B981',
               icon:<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>},
-            {label:'Overdue Amount',value:`₹${overdueAmt.toLocaleString('en-IN')}`,sub:`⚠ ${overdue.length} unpaid`,color:'#F43F5E',
+            {label:'Overdue Amount',value:formatCurrency(overdueAmt),sub:`⚠ ${overdue.length} unpaid`,color:'#F43F5E',
               icon:<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>},
             {label:'Collection Rate',value:`${active.length>0?Math.round((paid.length/active.length)*100):0}%`,sub:`${paid.length} of ${active.length} active`,color:'#06B6D4',
               icon:<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>},
@@ -135,7 +123,6 @@ export default function Payments() {
               <div style={{fontSize:10,color:'var(--text-muted)',letterSpacing:1.2,textTransform:'uppercase',fontWeight:700}}>Monthly Revenue · {now.getFullYear()}</div>
               <div style={{fontSize:22,fontWeight:800,marginTop:4,color:'var(--text)'}}>₹{barData.reduce((s,b)=>s+b.value,0).toLocaleString('en-IN')}</div>
             </div>
-            <div style={{fontSize:11,color:'#06B6D4',background:'rgba(6,182,212,.1)',padding:'4px 12px',borderRadius:20,border:'1px solid rgba(6,182,212,.2)',fontWeight:700}}>{now.getFullYear()}</div>
           </div>
           <div style={{display:'flex',alignItems:'flex-end',gap:5,height:90}}>
             {barData.map((b,i) => {
@@ -188,30 +175,28 @@ export default function Payments() {
             <tbody>
               {displayList.length === 0 ? (
                 <tr><td colSpan="5" style={{textAlign:'center',padding:'40px 0',color:'var(--text-muted)',fontSize:13}}>No members in this category</td></tr>
-              ) : displayList.map(m => {
-                const [rbg,rtxt] = roleColor[m.memberType]||['rgba(255,255,255,.06)','#94a3b8']
-                return (
-                  <tr key={m.id}>
+              ) : displayList.map(m => (
+                  <tr key={m.id} className="clickable-row" onClick={()=>navigate(`/members/${m.id}`)}>
                     <td>
                       <div style={{display:'flex',alignItems:'center',gap:10}}>
-                        <div style={{width:34,height:34,borderRadius:10,flexShrink:0,background:'linear-gradient(135deg,#6366F1,#06B6D4)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:12}}>
+                        <div style={{width:34,height:34,borderRadius:10,flexShrink:0,background:'linear-gradient(135deg,#6366F1,#06B6D4)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:12,color:'#fff'}}>
                           {m.name?.[0]?.toUpperCase()}
                         </div>
                         <div>
                           <div style={{fontWeight:700,fontSize:13}}>{m.name}</div>
-                          <span style={{fontSize:10,padding:'2px 7px',borderRadius:20,background:rbg,color:rtxt,fontWeight:700}}>{m.memberType||'Member'}</span>
+                          {m.status==='paused'&&<span style={{fontSize:9,padding:'2px 7px',borderRadius:20,background:'rgba(245,158,11,.1)',color:'#fbbf24',fontWeight:700}}>Paused</span>}
                         </div>
                       </div>
                     </td>
-                    <td className="hide-mobile" style={{color:'var(--text-dim)',fontSize:13}}>{m.plan}</td>
-                    <td style={{color:'var(--secondary)',fontWeight:700,fontSize:13}}>₹{Number(m.planAmount)?.toLocaleString('en-IN')}</td>
+                    <td className="hide-mobile" style={{color:'var(--text-dim)',fontSize:13}}>{PLAN_MAP[m.planType]?.label || m.plan || '—'}</td>
+                    <td style={{color:'var(--secondary)',fontWeight:700,fontSize:13}}>{formatCurrency(m.planAmount)}</td>
                     <td>
                       <span className={`badge badge-${m.paymentStatus==='paid'?'paid':'overdue'}`}>
                         ● {m.paymentStatus==='paid'?'Paid':'Overdue'}
                       </span>
                     </td>
                     <td>
-                      <button onClick={()=>togglePayment(m)} disabled={toggling===m.id} style={{
+                      <button onClick={(e)=>togglePayment(e,m)} disabled={toggling===m.id} style={{
                         padding:'5px 12px',borderRadius:8,fontSize:11,fontWeight:600,cursor:'pointer',
                         border:`1px solid ${m.paymentStatus==='paid'?'rgba(244,63,94,.25)':'rgba(16,185,129,.25)'}`,
                         background:m.paymentStatus==='paid'?'rgba(244,63,94,.08)':'rgba(16,185,129,.08)',
@@ -223,8 +208,7 @@ export default function Payments() {
                       </button>
                     </td>
                   </tr>
-                )
-              })}
+                ))}
             </tbody>
           </table>
         </div>

@@ -10,6 +10,7 @@ import Members from './pages/Members'
 import AddMember from './pages/AddMember'
 import MemberDetail from './pages/MemberDetail'
 import Payments from './pages/Payments'
+import BusinessAnalysis from './pages/BusinessAnalysis'
 import Announcements from './pages/Announcements'
 import GymProfile from './pages/GymProfile'
 import Community from './pages/Community'
@@ -98,10 +99,6 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.6)}
 .stat-card:hover{border-color:rgba(6,182,212,.28);transform:translateY(-3px);box-shadow:0 14px 40px rgba(6,182,212,.08)}
 .stat-card::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);transition:left .6s;pointer-events:none;}
 .stat-card:hover::after{left:150%}
-.feature-card{background:var(--card2);padding:26px;border-radius:20px;border:1px solid var(--border);transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;}
-.feature-card:hover{border-color:var(--secondary);transform:translateY(-8px);box-shadow:0 20px 50px rgba(6,182,212,.12)}
-.feature-icon{width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 8px 22px rgba(99,102,241,.25);transition:all .3s;flex-shrink:0;}
-.feature-card:hover .feature-icon{transform:scale(1.1) rotate(5deg)}
 .btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));padding:11px 22px;border-radius:12px;border:none;color:#fff;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 20px var(--primary-glow);transition:all .3s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;}
 .btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s;}
 .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(99,102,241,.4)}
@@ -136,6 +133,8 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.6)}
 .badge-paid{background:rgba(16,185,129,.12);color:#10B981;border:1px solid rgba(16,185,129,.2)}
 .badge-overdue{background:rgba(244,63,94,.12);color:#F43F5E;border:1px solid rgba(244,63,94,.2)}
 .badge-paused{background:rgba(245,158,11,.12);color:#F59E0B;border:1px solid rgba(245,158,11,.2)}
+.badge-expiring{background:rgba(245,158,11,.12);color:#F59E0B;border:1px solid rgba(245,158,11,.2)}
+.badge-expired{background:rgba(244,63,94,.12);color:#F43F5E;border:1px solid rgba(244,63,94,.2)}
 .badge-left{background:rgba(255,255,255,.06);color:#64748b;border:1px solid rgba(255,255,255,.08)}
 html.light .badge-left{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.1)}
 .avatar{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--primary),var(--secondary))}
@@ -149,9 +148,6 @@ html.light .cursor-glow{background:radial-gradient(circle,rgba(99,102,241,.05) 0
 .page-subtitle{color:var(--text-dim);font-size:13px;margin-top:3px}
 .section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-dim);margin-bottom:12px}
 .glow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease infinite;box-shadow:0 0 8px rgba(196,241,53,.5)}
-.mini-chart{height:44px;margin-top:10px;display:flex;align-items:flex-end;gap:3px}
-.mini-chart .bar{flex:1;border-radius:3px 3px 0 0;transition:all .3s;opacity:.75}
-.mini-chart .bar:hover{opacity:1;transform:scaleY(1.06)}
 .community-post{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:border-color .2s,box-shadow .2s;}
 .community-post:hover{border-color:rgba(99,102,241,.2);box-shadow:0 8px 30px rgba(0,0,0,.08)}
 .reaction-picker{position:absolute;bottom:calc(100% + 8px);left:0;display:flex;gap:6px;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:40px;box-shadow:0 12px 40px rgba(0,0,0,.2);z-index:50;animation:scaleIn .18s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;}
@@ -164,6 +160,8 @@ html.light .cursor-glow{background:radial-gradient(circle,rgba(99,102,241,.05) 0
 .comment-action-btn{font-size:11px;font-weight:600;color:var(--text-muted);background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:color .15s;padding:0;font-family:'Plus Jakarta Sans',sans-serif;}
 .comment-action-btn:hover{color:var(--primary)}
 .comment-action-btn.liked{color:#F43F5E}
+.clickable-row{cursor:pointer;transition:all .15s}
+.clickable-row:hover td{background:rgba(99,102,241,.06)!important}
 @media(max-width:768px){
   .sidebar-desktop{display:none!important}
   .mobile-topbar{display:flex!important}
@@ -221,6 +219,7 @@ html.light .cursor-glow{background:radial-gradient(circle,rgba(99,102,241,.05) 0
           <Route path="members/add" element={<AddMember/>}/>
           <Route path="members/:id" element={<MemberDetail gymProfile={gymProfile}/>}/>
           <Route path="payments" element={<Payments/>}/>
+          <Route path="business" element={<BusinessAnalysis gymProfile={gymProfile}/>}/>
           <Route path="announcements" element={<Announcements gymProfile={gymProfile}/>}/>
           <Route path="community" element={<Community gymProfile={gymProfile}/>}/>
           <Route path="profile" element={<GymProfile gymProfile={gymProfile} onUpdate={p => setGymProfile(p)}/>}/>
