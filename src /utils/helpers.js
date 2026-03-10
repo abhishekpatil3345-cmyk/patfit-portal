@@ -63,3 +63,26 @@ export const formatCurrency = (n) => {
 }
 
 export const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+
+/**
+ * CRITICAL: Get the MONTHLY equivalent revenue from a member's plan.
+ * If someone paid ₹18,000 for quarterly, their monthly contribution is ₹6,000.
+ * If someone paid ₹1,500 for monthly, their monthly contribution is ₹1,500.
+ * If someone paid ₹36,000 for annual, their monthly contribution is ₹3,000.
+ */
+export const getMonthlyRevenue = (member) => {
+  const amount = Number(member.planAmount) || 0
+  const plan = PLAN_MAP[member.planType]
+  if (!plan) return amount // fallback: treat as monthly if plan unknown
+  return Math.round(amount / plan.months)
+}
+
+/**
+ * Calculate total MONTHLY recurring revenue from a list of paid members.
+ * This is the true MRR (Monthly Recurring Revenue).
+ */
+export const calcMRR = (members) => {
+  return members
+    .filter(m => m.paymentStatus === 'paid' && m.status !== 'left')
+    .reduce((sum, m) => sum + getMonthlyRevenue(m), 0)
+}

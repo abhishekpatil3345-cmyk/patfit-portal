@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
-import { auth } from '../firebase'
+import { doc, setDoc } from 'firebase/firestore'
+import { auth, db } from '../firebase'
 
 const F = e => e.target.style.borderColor='rgba(99,102,241,.5)'
 const B = e => e.target.style.borderColor='var(--border)'
@@ -69,6 +70,9 @@ export default function GymProfile({gymProfile, onUpdate}) {
   const save = async () => {
     setSaving(true)
     const updated = {...form}
+    // Save to Firestore for cross-device sync
+    await setDoc(doc(db, 'gyms', auth.currentUser.uid), updated)
+    // Also keep local copy for offline fallback
     localStorage.setItem(`gym_${auth.currentUser.uid}`, JSON.stringify(updated))
     onUpdate(updated); setEditing(false); setSaving(false)
   }

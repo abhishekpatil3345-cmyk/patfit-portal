@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { auth } from '../firebase'
+import { doc, setDoc } from 'firebase/firestore'
+import { auth, db } from '../firebase'
 
 const steps = ['Gym Info','Contact & Hours','Owner Details','Social Media']
 
@@ -57,8 +58,11 @@ export default function GymSetup({onComplete}) {
   })
   const set = (k,v) => setData(d=>({...d,[k]:v}))
 
-  const save = () => {
+  const save = async () => {
     const profile = {...data,uid:auth.currentUser.uid,createdAt:new Date().toISOString()}
+    // Save to Firestore so it works on ANY device
+    await setDoc(doc(db, 'gyms', auth.currentUser.uid), profile)
+    // Also keep local copy for offline fallback
     localStorage.setItem(`gym_${auth.currentUser.uid}`, JSON.stringify(profile))
     onComplete(profile)
   }
