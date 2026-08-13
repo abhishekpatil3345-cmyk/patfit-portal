@@ -1,0 +1,83 @@
+/* Patfit DatePicker — theme-aware calendar popover */
+.patfit-datepicker-wrap {
+  width: 100%;
+}
+
+.patfit-datepicker-wrapper {
+  width: 100%;
+}
+
+.patfit-datepicker-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.patfit-datepicker-input:focus {
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.patfit-datepicker-input.react-datepicker-ignore-onclickoutside {
+  border-color: rgba(99, 102, 241, 0.45);
+}
+
+/* Calendar popper */
+.patfit-datepicker-popper {
+  z-index: 1100;
+}
+
+.patfit-datepicker-calendar {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25) !important;
+  padding: 8px !important;
+}
+
+.patfit-datepicker-calendar .react-datepicker__header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding-bottom: 8px !important;
+}
+
+.patfit-datepicker-calendar .react-datepicker__current-month,
+.patfit-datepicker-calendar .react-datepicker__day-name,
+.patfit-datepicker-calendar .react-datepicker__day {
+  color: var(--text) !important;
+}
+
+.patfit-datepicker-calendar .react-datepicker__day--selected,
+.patfit-datepicker-calendar .react-datepicker__day--keyboard-selected {
+  background: #6366F1 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}
+
+.patfit-datepicker-calendar .react-datepicker__day:hover {
+  background: var(--card2) !important;
+  border-radius: 8px !important;
+}
+
+.patfit-datepicker-calendar .react-datepicker__day--selected:hover,
+.patfit-datepicker-calendar .react-datepicker__day--keyboard-selected:hover {
+  background: #6366F1 !important;
+  color: #fff !important;
+}
+
+.patfit-datepicker-calendar .react-datepicker__navigation-icon::before {
+  border-color: var(--text-muted) !important;
+}
+
+.patfit-datepicker-calendar .react-datepicker__month-dropdown,
+.patfit-datepicker-calendar .react-datepicker__year-dropdown {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+}

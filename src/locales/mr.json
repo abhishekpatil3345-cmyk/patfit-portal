@@ -1,0 +1,177 @@
+{
+  "nav": {
+    "dashboard": "डॅशबोर्ड",
+    "members": "सदस्य",
+    "payments": "पेमेंट",
+    "business": "बिझनेस अॅनालिसिस",
+    "reports": "अहवाल",
+    "announcements": "घोषणा",
+    "community": "कम्युनिटी",
+    "gymProfile": "जिम प्रोफाइल",
+    "navigation": "नेव्हिगेशन",
+    "signedInAs": "लॉग इन",
+    "logout": "लॉग आउट"
+  },
+  "layout": {
+    "language": "भाषा"
+  },
+  "trackerRange": {
+    "1M": "1 महिना",
+    "3M": "3 महिने",
+    "6M": "6 महिने",
+    "1Y": "1 वर्ष",
+    "3Y": "3 वर्ष",
+    "5Y": "5 वर्ष"
+  },
+  "oc": {
+    "monthlyFeeIncome": "मासिक प्लान अमाउंट (normalized)",
+    "monthlyFeeIncomeTooltip": "सर्व सदस्यांच्या फीला ‘प्रति महिना’ दाखवले. उदा. त्रैमासिक फी 3 ने भागलेली. फक्त सक्रिय, paid सदस्य.",
+    "yearlyEstimateLabel": "वार्षिक अंदाज (×12)",
+    "yearlyEstimateTooltip": "पूर्ण वर्षाचा अंदाज: या महिन्याची फी × 12. नियोजनासाठी — निश्चित उत्पन्नाची हमी नाही.",
+    "feeIncomeCardTitle": "या महिन्याचा प्लान अमाउंट",
+    "feeIncomeCardSub": "सक्रिय paid सदस्यांकडून; 3 / 6 / 12 महिन्यांचे प्लान प्रति महिना समान वाटले",
+    "financeSectionSubtitle": "पैसा अंदाजे-बाहेर — महिन्यानुसार तुलना सोपी",
+    "membersWhoLeftTitle": "सोडून गेलेले सदस्य",
+    "membersWhoLeftTooltip": "‘left’ मार्क केलेले, प्रति महिना. कमी असणे चांगले.",
+    "incomeTrendTitle": "उत्पन्न ट्रेंड",
+    "incomeTrendTooltip": "फी + इतर उत्पन्न. हा महिना live; जुने महिने saved total.",
+    "expenseTrendTitle": "खर्च ट्रेंड",
+    "expenseTrendTooltip": "स्टाफ पगार + fixed खर्च दर महिना.",
+    "duesTooltip": "थकबाकी सदस्य फी (overdue / pending).",
+    "expensesTooltip": "स्टाफ पगार + भाडे, बिल इ. fixed खर्च.",
+    "dashWelcomeSub": "आज तुमच्या जिमचे त्वरित चित्र",
+    "dashLiveLine": "लाइव्ह ओव्हरव्ह्यू",
+    "paymentsSubtitle": "प्लान कालावधीनुसार fair monthly view · Left सदस्य नाहीत",
+    "statMonthlyFeeIncome": "मासिक प्लान अमाउंट",
+    "statYearlyEstimate": "वार्षिक अंदाज",
+    "statYearlySub": "प्रत्येक महिना असाच असेल तर",
+    "incomeMonthByMonth": "महिन्यानिहाय उत्पन्न",
+    "vsPrevMonth": "मागील महिन्यापेक्षा",
+    "bizEyebrow": "बिझनेस ओव्हरव्ह्यू",
+    "bizSubtitle": "सर्व आकडे ‘प्रति महिना’ — तुलना सोपी",
+    "businessPageTitle": "बिझनेस अॅनालिसिस",
+    "incomeThisMonth": "या महिन्याचे उत्पन्न",
+    "profitThisMonth": "या महिन्याचा नफा",
+    "ifTwelveMonths": "12 महिने असेच राहिले तर",
+    "ifTwelveMonthsSub": "पूर्ण वर्षाचा अंदाज (×12)",
+    "costsCoveredQ": "खर्च पूर्ण झाला?",
+    "costsCoveredYes": "हो — उत्पन्नाने खर्च कव्हर",
+    "costsCoveredNo": "नाही — खर्च जास्त",
+    "profitPer100": "प्रति ₹100 उत्पन्नावर नफा",
+    "profitMarginLabel": "नफा मार्जिन:",
+    "profitMarginPct": "{{pct}}%",
+    "spendingOfIncome": "उत्पन्नाचे {{pct}}% खर्च",
+    "profitStaysPercent": "{{pct}}% नफा म्हणून राहते",
+    "incomeVsSpending": "उत्पन्न विरुद्ध खर्च",
+    "profitEachMonth": "दर महिन्याला नफा",
+    "netProfit": "निव्वळ नफा",
+    "chartIncome": "उत्पन्न",
+    "chartExpenses": "खर्च",
+    "buildingTrend": "डेटा तयार होत आहे…",
+    "plMemberFeesCurrent": "सदस्य प्लान अमाउंट (हा महिना)",
+    "plMoneyCollected": "जमा रक्कम (हा महिना)",
+    "fixedMonthlyCosts": "निश्चित मासिक खर्च",
+    "incomeExpenseSummary": "उत्पन्न आणि खर्च सारांश",
+    "plShow": "तपशील पहा ▶",
+    "plHide": "▼ लपवा",
+    "totalIncomeMonth": "एकूण उत्पन्न (हा महिना)",
+    "monthBalanceCaps": "या महिन्याचा बॅलन्स",
+    "revenueHeading": "उत्पन्न",
+    "expensesHeading": "खर्च",
+    "totalMonthlyExpenses": "एकूण मासिक खर्च",
+    "footnoteRevenueCalc": "उत्पन्न मोजणी: प्रत्येकाची फी प्लान महिन्यांनी भाग. स्टाफ आणि fixed खर्च दर महिना जोपर्यंत काढत नाही.",
+    "membersLeftByMonth": "सोडून गेलेले (महिन्यानुसार)",
+    "shareLeftOfAll": "जोडलेल्यांपैकी {{pct}}% ने सोडले",
+    "reportFinancialDesc": "उत्पन्न, खर्च, थकबाकी फी, आणि हातात काय राहते.",
+    "yearlyRoughPicture": "पूर्ण वर्षाचा अंदाज",
+    "monthlyExpenses": "मासिक खर्च"
+  },
+  "reportsPage": {
+    "eyebrow": "डाउनलोड आणि शेअर",
+    "title": "अहवाल",
+    "subtitle": "Excel किंवा PDF डाउनलोड — अॅपसारखेच आकडे, सोप्या भाषेत.",
+    "footer": "डाउनलोडवर live डेटा. आकडे Dashboard आणि Money & accounts सारखे (1 / 3 / 6 / 12 महिने split).",
+    "downloadExcel": "Excel डाउनलोड",
+    "downloadPdf": "PDF डाउनलोड",
+    "generating": "तयार होत आहे…",
+    "failed": "अहवाल तयार झाला नाही. पुन्हा प्रयत्न करा."
+  },
+  "reportsCatalog": {
+    "memberMaster": {
+      "name": "सदस्य मास्टर डेटा",
+      "desc": "सर्व सदस्यांची पूर्ण माहिती आणि प्लान."
+    },
+    "financialSummary": {
+      "name": "आर्थिक सारांश",
+      "desc": "उत्पन्न, खर्च, थकबाकी आणि बचत."
+    },
+    "paymentsLedger": {
+      "name": "पेमेंट लेजर",
+      "desc": "सिस्टममधील सर्व पेमेंट."
+    },
+    "expiring": {
+      "name": "संपणारे मेंबरशिप",
+      "desc": "पुढील 30 दिवसांत संपणारे प्लान."
+    },
+    "expenseRegister": {
+      "name": "खर्च नोंद",
+      "desc": "सर्व खर्च, श्रेणी आणि तारीख."
+    }
+  },
+  "reports": {
+    "meta": {
+      "poweredBy": "Powered by Patfit",
+      "generatedOn": "तयार केले: {{ts}}",
+      "totalRecords": "एकूण नोंदी: {{n}}",
+      "pageXofY": "पृष्ठ {{page}} / {{total}}"
+    },
+    "financial": {
+      "title": "आर्थिक सारांश",
+      "sectionIncome": "A — उत्पन्न",
+      "sectionExpenses": "B — खर्च",
+      "sectionPending": "C — थकबाकी फी",
+      "sectionSummary": "D — सारांश",
+      "rowAllTime": "आतापर्यंत collection (payments)",
+      "rowThisMonth": "या महिन्यात collection",
+      "rowMonthlyFee": "मासिक प्लान अमाउंट (प्लान split)",
+      "rowYearlyEst": "वार्षिक अंदाज (हा महिना × 12)",
+      "rowOtherIncome": "इतर उत्पन्न (प्रति महिना)",
+      "rowStaffSalaries": "स्टाफ पगार",
+      "rowFixedCosts": "Fixed खर्च (भाडे, बिल)",
+      "rowTotalExpenses": "एकूण खर्च (हा महिना)",
+      "rowUnpaidFees": "एकूण थकबाकी सदस्य फी",
+      "rowMembersPending": "थकबाकी असलेले सदस्य",
+      "rowProfit": "नफा (उत्पन्न − खर्च)",
+      "rowMonthlyFeeShort": "मासिक प्लान अमाउंट",
+      "rowYearlyShort": "वार्षिक अंदाज",
+      "pdfDetail": "तपशील",
+      "pdfValue": "रक्कम (₹)",
+      "pdfCategory": "श्रेणी",
+      "pdfAmount": "रक्कम (₹)",
+      "pdfValuePlain": "मूल्य",
+      "rowAllTimePdf": "आतापर्यंत collection",
+      "rowMonthlyFeePdf": "मासिक प्लान अमाउंट (प्लान length)",
+      "rowYearlyPdf": "वार्षिक अंदाज (×12)",
+      "rowUnpaidPdf": "थकबाकी सदस्य फी",
+      "rowMembersPendingPdf": "थकबाकी सदस्य",
+      "rowProfitPdf": "नफा (उत्पन्न − खर्च)",
+      "footerProfit": "मासिक बॅलन्स (नफा): {{amount}}",
+      "footerShortfall": "मासिक तूट: {{amount}}",
+      "pdfRowFixedCosts": "Fixed खर्च",
+      "pdfRowTotalExpenses": "एकूण खर्च"
+    },
+    "memberMaster": {
+      "totalPlanFees": "एकूण प्लान अमाउंट (सक्रिय सदस्य)",
+      "summaryTitle": "सारांश",
+      "totalMembers": "एकूण सदस्य",
+      "activeMembers": "सक्रिय सदस्य",
+      "expiredMembers": "संपलेले सदस्य",
+      "pausedMembers": "Paused सदस्य"
+    }
+  },
+  "lang": {
+    "en": "English",
+    "hi": "हिंदी",
+    "mr": "मराठी"
+  }
+}
