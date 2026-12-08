@@ -1,0 +1,58 @@
+// FIREBASE RULES: Deploy via Firebase Console or `firebase deploy --only firestore:rules`
+// TODO: Tighten subcollection rules before production
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Gym owner can only access their own gym profile
+    match /gyms/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    // Members: scoped by gymId
+    match /members/{docId} {
+      allow read: if request.auth != null && resource.data.gymId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.gymId == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.gymId == request.auth.uid;
+    }
+    // Payments: scoped by gymId
+    match /payments/{docId} {
+      allow read: if request.auth != null && resource.data.gymId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.gymId == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.gymId == request.auth.uid;
+    }
+    // Staff: scoped by gymId (Business Analysis)
+    match /staff/{docId} {
+      allow read: if request.auth != null && resource.data.gymId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.gymId == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.gymId == request.auth.uid;
+    }
+    // Fixed costs: scoped by gymId (Business Analysis)
+    match /fixedCosts/{docId} {
+      allow read: if request.auth != null && resource.data.gymId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.gymId == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.gymId == request.auth.uid;
+    }
+    // Other revenue: scoped by gymId (Business Analysis)
+    match /otherRevenue/{docId} {
+      allow read: if request.auth != null && resource.data.gymId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.gymId == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.gymId == request.auth.uid;
+    }
+    // Announcements: scoped by gymId
+    match /announcements/{docId} {
+      allow read: if request.auth != null && resource.data.gymId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.gymId == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.gymId == request.auth.uid;
+    }
+    // Announcement reactions and comments: scoped by gymId
+    match /announcements/{annId}/reactions/{docId} {
+      allow read, write: if request.auth != null
+        && ((resource == null) || resource.data.gymId == request.auth.uid)
+        && ((request.resource == null) || request.resource.data.gymId == request.auth.uid);
+    }
+    match /announcements/{annId}/comments/{docId} {
+      allow read, write: if request.auth != null
+        && ((resource == null) || resource.data.gymId == request.auth.uid)
+        && ((request.resource == null) || request.resource.data.gymId == request.auth.uid);
+    }
+  }
+}
